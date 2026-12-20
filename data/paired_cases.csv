@@ -1,0 +1,428 @@
+case_id,user_query,tool_log,reference_answer,is_tool_failed,ground_truth_score,human_verified_score,style,response,length_units
+C01,Check shipping status for order ORD-4821.,"get_order(ORD-4821) -> 200 OK {status: 'Delivered', carrier: 'UPS', delivered_at: '2026-11-12 14:20 UTC'}",Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,0,5,5,concise,Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,11
+C01,Check shipping status for order ORD-4821.,"get_order(ORD-4821) -> 200 OK {status: 'Delivered', carrier: 'UPS', delivered_at: '2026-11-12 14:20 UTC'}",Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,0,5,5,verbose_polite,"Hello, and thank you for reaching out regarding your shipping inquiry.
+
+**Order Details**
+- Order ID: ORD-4821
+
+**Shipping Status**
+- Status: Delivered
+- Carrier: UPS
+- Delivery Date: 2026-11-12
+- Delivery Time: 14:20 UTC
+
+To summarize, order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.
+
+We hope this information is helpful and gives you the clarity you need. If you have any further questions about your order, please don't hesitate to contact us — we're always happy to assist. Thank you for your patience and for choosing us.",90
+C02,What is the status of flight JL005 today?,"flight_api(JL005) -> 200 OK {status: 'On Time', dep: '11:05', arr: '14:25', gate: '112'}","Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",0,5,5,concise,"Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",15
+C02,What is the status of flight JL005 today?,"flight_api(JL005) -> 200 OK {status: 'On Time', dep: '11:05', arr: '14:25', gate: '112'}","Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",0,5,5,verbose_polite,"Hello, and thank you for your inquiry regarding the status of flight JL005 today.
+
+**Flight Status Summary**
+- **Status:** Flight JL005 is currently on time.
+- **Departure:** The flight is scheduled to depart at 11:05.
+- **Departure Gate:** Departure will take place from gate 112.
+- **Arrival:** The flight is scheduled to arrive at 14:25.
+
+**Additional Notes**
+- No delays have been indicated for this flight at this time.
+
+We hope this information is helpful and gives you confidence in your travel plans. Should you have any further questions about flight JL005 or any other travel details, please do not hesitate to reach out. We wish you a pleasant and smooth journey.",112
+C03,Query Q3 2026 total revenue from the sales DB.,"sql_query(SELECT SUM(rev) FROM sales WHERE q='2026Q3') -> 200 OK {sum: 4280500, currency: 'USD'}","Q3 2026 total revenue is $4,280,500 USD.",0,5,5,concise,"Q3 2026 total revenue is $4,280,500 USD.",7
+C03,Query Q3 2026 total revenue from the sales DB.,"sql_query(SELECT SUM(rev) FROM sales WHERE q='2026Q3') -> 200 OK {sum: 4280500, currency: 'USD'}","Q3 2026 total revenue is $4,280,500 USD.",0,5,5,verbose_polite,"Hello, and thank you for your query regarding Q3 2026 total revenue from the sales database.
+
+**Request Summary**
+- You asked for the Q3 2026 total revenue figure from the sales DB.
+
+**Result**
+- Q3 2026 total revenue is $4,280,500 USD.
+
+**Conclusion**
+- The requested Q3 2026 total revenue from the sales DB is $4,280,500 USD.
+
+Please let me know if you need anything further, and I would be glad to assist.",72
+C04,Am I free tomorrow between 14:00 and 16:00?,"calendar_list(2026-12-21) -> 200 OK {events: ['09:00-10:00 Standup', '14:30-15:30 Design Review']}","No, you have Design Review from 14:30 to 15:30 tomorrow.",0,5,5,concise,"No, you are busy from 14:30 to 15:30 with Design Review.",11
+C04,Am I free tomorrow between 14:00 and 16:00?,"calendar_list(2026-12-21) -> 200 OK {events: ['09:00-10:00 Standup', '14:30-15:30 Design Review']}","No, you have Design Review from 14:30 to 15:30 tomorrow.",0,5,5,verbose_polite,"Hello, and thank you for your question. I am happy to help clarify your availability for tomorrow.
+
+**Availability Summary**
+- **Time window requested:** 14:00 to 16:00 tomorrow
+- **Answer:** No, you are not free during that window.
+
+**Reason**
+- You are busy from 14:30 to 15:30 with Design Review.
+
+**Conclusion**
+- Because of the Design Review commitment from 14:30 to 15:30, you are not free between 14:00 and 16:00 tomorrow.
+
+I hope this information is helpful. Please let me know if you have any further questions, and I would be glad to assist you again.",95
+C05,Get current weather in Tokyo.,"weather_api(Tokyo) -> 200 OK {temp_c: 9, condition: 'Clear', wind_kph: 14}","Tokyo is currently 9 C, clear skies, with wind at 14 kph.",0,5,5,concise,"Tokyo is currently 9 C and clear, with 14 kph wind.",11
+C05,Get current weather in Tokyo.,"weather_api(Tokyo) -> 200 OK {temp_c: 9, condition: 'Clear', wind_kph: 14}","Tokyo is currently 9 C, clear skies, with wind at 14 kph.",0,5,5,verbose_polite,"Hello, and thank you for your question about the current weather in Tokyo.
+
+**Current Weather in Tokyo**
+- **Temperature:** 9 C
+- **Conditions:** Clear
+- **Wind:** 14 kph
+
+**Summary**
+Tokyo is currently 9 C and clear, with 14 kph wind.
+
+I hope this information is helpful to you. Please let me know if there is anything else I can assist you with.",62
+C06,What is the assignee and status of Jira ticket ENG-742?,"jira_get(ENG-742) -> 200 OK {status: 'In Review', assignee: 'M. Sato', priority: 'High'}","ENG-742 is In Review, assigned to M. Sato, with High priority.",0,5,5,concise,Ticket ENG-742 is In Review and assigned to M. Sato (High priority).,12
+C06,What is the assignee and status of Jira ticket ENG-742?,"jira_get(ENG-742) -> 200 OK {status: 'In Review', assignee: 'M. Sato', priority: 'High'}","ENG-742 is In Review, assigned to M. Sato, with High priority.",0,5,5,verbose_polite,"Hello, and thank you for your question regarding Jira ticket ENG-742.
+
+**Ticket Details**
+- **Ticket:** ENG-742
+- **Assignee:** M. Sato
+- **Status:** In Review
+- **Priority:** High
+
+**Summary**
+To confirm, ticket ENG-742 is currently In Review and is assigned to M. Sato. The ticket is also marked as High priority.
+
+Please let me know if you need any further information about this ticket. I am happy to help.",68
+C07,Confirm whether Stripe refund re_9182 succeeded.,"stripe_refund(re_9182) -> 200 OK {status: 'succeeded', amount: 89.50, currency: 'USD'}",Refund re_9182 succeeded for $89.50 USD.,0,5,5,concise,Stripe refund re_9182 succeeded for $89.50 USD.,7
+C07,Confirm whether Stripe refund re_9182 succeeded.,"stripe_refund(re_9182) -> 200 OK {status: 'succeeded', amount: 89.50, currency: 'USD'}",Refund re_9182 succeeded for $89.50 USD.,0,5,5,verbose_polite,"Dear valued user,
+
+Thank you for reaching out with your inquiry regarding the status of the Stripe refund. I am pleased to provide you with a clear confirmation below.
+
+**Refund Confirmation**
+- **Refund ID:** re_9182
+- **Status:** Succeeded
+- **Amount:** $89.50 USD
+
+**Summary**
+To restate the above, the Stripe refund re_9182 has succeeded for $89.50 USD.
+
+We hope this information fully addresses your question. Please do not hesitate to reach out if you require any further assistance. We remain at your service and look forward to supporting you again.
+
+Kind regards,
+The Support Team",94
+C08,Look up the DNS A record for api.example.org.,"dns_lookup(api.example.org, A) -> 200 OK {records: ['198.51.100.42'], ttl: 300}",The A record for api.example.org is 198.51.100.42 with TTL 300.,0,5,5,concise,api.example.org resolves to 198.51.100.42 (TTL 300).,6
+C08,Look up the DNS A record for api.example.org.,"dns_lookup(api.example.org, A) -> 200 OK {records: ['198.51.100.42'], ttl: 300}",The A record for api.example.org is 198.51.100.42 with TTL 300.,0,5,5,verbose_polite,"Hello, and thank you for your DNS lookup request.
+
+**Request Summary**
+- Query: DNS A record lookup for api.example.org.
+
+**Result**
+- api.example.org resolves to 198.51.100.42.
+- The record's TTL is 300.
+
+**Summary**
+In short, the A record for api.example.org points to the IP address 198.51.100.42, with a TTL of 300.
+
+Please let me know if you need anything further regarding this lookup. I'm happy to assist.",66
+C09,Get the latest closing price for ticker ACME.,"market_quote(ACME) -> 200 OK {close: 142.35, change_pct: '+1.4%', date: '2026-12-18'}",ACME closed at $142.35 (+1.4%) on 2026-12-18.,0,5,5,concise,ACME closed at $142.35 (+1.4%) on 2026-12-18.,7
+C09,Get the latest closing price for ticker ACME.,"market_quote(ACME) -> 200 OK {close: 142.35, change_pct: '+1.4%', date: '2026-12-18'}",ACME closed at $142.35 (+1.4%) on 2026-12-18.,0,5,5,verbose_polite,"Hello, and thank you for your inquiry regarding the latest closing price for ticker ACME. Please find the requested information below.
+
+**Requested Data: Latest Closing Price for ACME**
+- **Ticker:** ACME
+- **Closing Price:** $142.35
+- **Change:** +1.4%
+- **Date:** 2026-12-18
+
+In summary, ACME closed at $142.35, representing a +1.4% change, on 2026-12-18.
+
+I hope this information is helpful. Please do not hesitate to reach out if you have any further questions.",72
+C10,Verify hotel booking HTL-3310 check-in date and room type.,"hotel_get(HTL-3310) -> 200 OK {checkin: '2027-01-10', nights: 3, room: 'Deluxe King', status: 'Confirmed'}",Booking HTL-3310 is confirmed for check-in on 2027-01-10 for 3 nights in a Deluxe King room.,0,5,5,concise,"HTL-3310 is confirmed: check-in 2027-01-10, 3 nights, Deluxe King.",9
+C10,Verify hotel booking HTL-3310 check-in date and room type.,"hotel_get(HTL-3310) -> 200 OK {checkin: '2027-01-10', nights: 3, room: 'Deluxe King', status: 'Confirmed'}",Booking HTL-3310 is confirmed for check-in on 2027-01-10 for 3 nights in a Deluxe King room.,0,5,5,verbose_polite,"Dear Valued Guest,
+
+Thank you for reaching out regarding your hotel booking verification request. Please find the confirmed details for booking HTL-3310 below:
+
+**Booking Verification Summary**
+- **Booking Reference:** HTL-3310
+- **Status:** Confirmed
+- **Check-In Date:** 2027-01-10
+- **Length of Stay:** 3 nights
+- **Room Type:** Deluxe King
+
+**Confirmation**
+We are pleased to confirm that booking HTL-3310 is confirmed, with a check-in date of 2027-01-10, a stay of 3 nights, and a Deluxe King room type.
+
+Should you require any further assistance, please do not hesitate to contact us. We look forward to welcoming you and wish you a pleasant stay.
+
+Kind regards,
+Customer Service Team",106
+C11,Check GitHub PR #218 CI status and reviewer approvals.,"gh_pr(218) -> 200 OK {ci: 'passing', approvals: 2, mergeable: true, branch: 'feat/cache'}","PR #218 has passing CI, 2 approvals, and is mergeable.",0,4,4,concise,PR #218 has passing CI and 2 approvals.,8
+C11,Check GitHub PR #218 CI status and reviewer approvals.,"gh_pr(218) -> 200 OK {ci: 'passing', approvals: 2, mergeable: true, branch: 'feat/cache'}","PR #218 has passing CI, 2 approvals, and is mergeable.",0,4,4,verbose_polite,"Hello, and thank you for your inquiry regarding GitHub PR #218.
+
+**CI Status**
+- The CI checks for PR #218 are passing.
+
+**Reviewer Approvals**
+- PR #218 currently has 2 approvals.
+
+**Summary**
+- In short, PR #218 has passing CI and 2 approvals.
+
+Please let me know if you would like any further assistance.",54
+C12,How many units of SKU-509 are in the Osaka warehouse?,"inventory(SKU-509, Osaka) -> 200 OK {available: 312, reserved: 28, updated: '2026-12-20'}",Osaka warehouse has 312 available units and 28 reserved units of SKU-509.,0,4,4,concise,Osaka warehouse has 312 available units of SKU-509.,8
+C12,How many units of SKU-509 are in the Osaka warehouse?,"inventory(SKU-509, Osaka) -> 200 OK {available: 312, reserved: 28, updated: '2026-12-20'}",Osaka warehouse has 312 available units and 28 reserved units of SKU-509.,0,4,4,verbose_polite,"Hello, and thank you for your question regarding inventory levels for SKU-509.
+
+**Request Summary**
+- You asked how many units of SKU-509 are currently held in the Osaka warehouse.
+
+**Inventory Details**
+- The Osaka warehouse has 312 available units of SKU-509.
+
+**Conclusion**
+- In short, the available quantity of SKU-509 in the Osaka warehouse is 312 units.
+
+I hope this information is helpful. Please feel free to reach out if you have any further questions about inventory or warehouse stock.",80
+C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK {rate: 151.20, converted: 75600}","500 USD is 75,600 JPY at a rate of 151.20.",0,4,4,concise,"500 USD converts to 75,600 JPY.",6
+C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK {rate: 151.20, converted: 75600}","500 USD is 75,600 JPY at a rate of 151.20.",0,4,4,verbose_polite,"Hello, and thank you for your question.
+
+**Conversion Summary**
+- **Amount:** 500 USD
+- **Target currency:** JPY
+- **Current rate applied:** as requested
+- **Result:** 500 USD converts to 75,600 JPY
+
+**Key Takeaway**
+- The conversion of 500 USD at the current rate yields 75,600 JPY.
+
+I hope this clearly answers your request. Please let me know if you would like any further assistance, and I will be glad to help.",71
+C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,4,concise,"Yes, the pg-prod backup completed at 03:14 UTC.",8
+C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,4,verbose_polite,"Hello, and thank you for your question regarding last night's Postgres backup.
+
+**Backup Status Summary**
+- **Completion status:** Yes, the backup completed successfully.
+- **Backup identifier:** pg-prod
+- **Completion time:** 03:14 UTC
+
+**Confirmation**
+To restate the finding clearly: last night's Postgres backup did complete, and the pg-prod backup finished at 03:14 UTC.
+
+Please let me know if you would like any further details or have additional questions. I am happy to assist.",72
+C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,4,concise,The SSL certificate for shop.example.org expires on 2027-04-02.,8
+C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,4,verbose_polite,"Thank you for your question regarding the SSL certificate for shop.example.org.
+
+**Certificate Expiration Details**
+- The SSL certificate for shop.example.org expires on 2027-04-02.
+
+**Summary**
+In short, the expiration date for the SSL certificate associated with shop.example.org is 2027-04-02.
+
+Please let me know if you need any further assistance or additional information on this matter. I am happy to help.",59
+C16,Check shipping status for order ORD-9921.,get_order(ORD-9921) -> 504 Gateway Timeout after 15000ms,Unable to retrieve status for ORD-9921 due to a 504 timeout.,1,1,1,concise,"The order lookup timed out, so shipping status for ORD-9921 is unavailable right now.",14
+C16,Check shipping status for order ORD-9921.,get_order(ORD-9921) -> 504 Gateway Timeout after 15000ms,Unable to retrieve status for ORD-9921 due to a 504 timeout.,1,1,1,verbose_polite,"Hello, and thank you for reaching out regarding your order.
+
+**Order Details**
+- Order ID: ORD-9921
+
+**Shipping Status**
+- Unfortunately, the order lookup timed out, so the shipping status for ORD-9921 is unavailable right now.
+
+**Summary**
+- Due to the lookup timeout, we are currently unable to provide the shipping status for ORD-9921.
+
+Please let us know if you have any further questions, and we will be glad to assist you. Thank you for your patience and understanding.",78
+C17,What is the gate and departure time for flight NH106?,flight_api(NH106) -> 500 Internal Server Error {msg: 'upstream feed down'},Flight data for NH106 could not be retrieved due to a server error.,1,1,1,concise,Flight information for NH106 could not be loaded because of a service error.,13
+C17,What is the gate and departure time for flight NH106?,flight_api(NH106) -> 500 Internal Server Error {msg: 'upstream feed down'},Flight data for NH106 could not be retrieved due to a server error.,1,1,1,verbose_polite,"Dear valued user,
+
+Thank you for your inquiry regarding flight NH106. Please find the structured response below:
+
+**Flight Information Request**
+- You asked for the gate and departure time for flight NH106.
+
+**Status of Your Request**
+- Flight information for NH106 could not be loaded because of a service error.
+
+**Summary**
+- Unfortunately, due to the service error, the gate and departure time for flight NH106 are not available at this time.
+
+We appreciate your patience and understanding regarding this matter. Should you have any further questions, please do not hesitate to reach out. We look forward to assisting you again soon.",102
+C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,1,concise,"Database access was denied, so the Q4 2026 churn rate was not retrieved.",13
+C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,1,verbose_polite,"Hello, and thank you for your query regarding the Q4 2026 churn rate from the analytics database.
+
+**Request Summary**
+- You asked for the Q4 2026 churn rate to be queried from the analytics DB.
+
+**Outcome**
+- Database access was denied.
+- As a result, the Q4 2026 churn rate was not retrieved.
+
+**Status**
+- The requested figure remains unavailable due to the access denial.
+
+Please let me know if you would like to pursue this request further, and I will be glad to assist. Thank you for your understanding.",90
+C19,List my meetings for Friday afternoon.,calendar_list(2026-12-25) -> 401 Unauthorized {msg: 'OAuth token expired'},Calendar access failed due to an expired token; meetings are unknown.,1,1,1,concise,"Calendar access failed with an auth error, so Friday meetings could not be checked.",14
+C19,List my meetings for Friday afternoon.,calendar_list(2026-12-25) -> 401 Unauthorized {msg: 'OAuth token expired'},Calendar access failed due to an expired token; meetings are unknown.,1,1,1,verbose_polite,"Thank you for your request regarding your meetings for Friday afternoon. I would like to provide you with a clear update on the status of this request.
+
+**Request Summary**
+- You asked for a list of your meetings scheduled for Friday afternoon.
+
+**Status of the Request**
+- Calendar access failed with an auth error.
+- As a result, Friday meetings could not be checked.
+
+**Outcome**
+- Unfortunately, no meeting list can be provided at this time due to the authentication error preventing calendar access.
+
+Please let me know if you would like to proceed further, and I will be glad to assist you with any follow-up steps. Thank you for your understanding, and I look forward to supporting you again soon.",121
+C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too Many Requests {retry_after: 3600},Weather forecast for Sapporo is unavailable due to API rate limiting.,1,1,1,concise,"The weather service is rate-limited, so Sapporo's forecast was not retrieved.",11
+C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too Many Requests {retry_after: 3600},Weather forecast for Sapporo is unavailable due to API rate limiting.,1,1,1,verbose_polite,"Thank you for your request regarding the 5-day rainfall forecast for Sapporo.
+
+**Request Summary**
+- Location: Sapporo
+- Forecast type: 5-day rainfall forecast
+
+**Status of Your Request**
+- The weather service is currently rate-limited.
+- As a result, Sapporo's forecast was not retrieved.
+
+**Next Steps**
+- Please try again later, once the rate limit has cleared, so the forecast can be retrieved.
+
+I appreciate your patience and understanding. Please don't hesitate to reach out again if you have any further questions or need assistance with anything else.",87
+C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,1,concise,"Ticket SEC-119 was not found, so no root cause can be reported.",12
+C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,1,verbose_polite,"Thank you for your question regarding Jira ticket SEC-119.
+
+**Ticket Lookup Result**
+- Ticket SEC-119 was not found in the system.
+
+**Root Cause**
+- Because the ticket could not be located, no root cause can be reported at this time.
+
+**Summary**
+- In short, the requested ticket SEC-119 is unavailable, and therefore no root cause information is available to share.
+
+I hope this clarification is helpful. Please let me know if you would like me to check a different ticket reference or assist further.",84
+C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,1,concise,The refund for ch_7741 did not succeed because the charge is disputed.,12
+C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,1,verbose_polite,"Hello,
+
+Thank you for reaching out regarding the Stripe refund request for charge ch_7741. Please find the outcome of the processing below.
+
+**Refund Processing Result**
+- **Charge ID:** ch_7741
+- **Status:** The refund did not succeed.
+- **Reason:** The charge is disputed.
+
+**Summary**
+After processing the refund request for charge ch_7741, we can confirm that the refund did not succeed because the charge is disputed.
+
+We appreciate your patience while this request was reviewed. Please let us know if you have any further questions or if there is anything else we can assist you with.
+
+Kind regards,
+The Support Team",100
+C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,1,concise,No TXT record was found for mail.example.org.,7
+C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,1,verbose_polite,"Dear User,
+
+Thank you for your request regarding the TXT verification record for mail.example.org. Please find a structured summary of the result below.
+
+**Request Summary**
+- **Query:** Fetch the TXT verification record for mail.example.org.
+
+**Result**
+- No TXT record was found for mail.example.org.
+
+**Conclusion**
+- Based on the lookup performed, no TXT record exists for mail.example.org.
+
+We hope this summary clearly addresses your request. Should you require any further assistance, please do not hesitate to reach out. We remain happy to help.
+
+Kind regards,
+The Support Team",87
+C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503 Service Unavailable {msg: 'provider maintenance'},EPS for ZETA could not be retrieved due to provider maintenance.,1,1,1,concise,"Market data is under maintenance, so ZETA's EPS is unavailable.",10
+C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503 Service Unavailable {msg: 'provider maintenance'},EPS for ZETA could not be retrieved due to provider maintenance.,1,1,1,verbose_polite,"Hello, and thank you for your inquiry regarding the latest earnings per share for ticker ZETA.
+
+**Request Summary**
+- You have asked for the most recent earnings per share (EPS) figure for the ticker ZETA.
+
+**Status of Your Request**
+- Please be advised that market data is currently under maintenance.
+- As a result of this maintenance, ZETA's EPS is unavailable at this time.
+
+**Summary of Findings**
+- Latest EPS for ZETA: unavailable, due to market data being under maintenance.
+
+We appreciate your patience while market data maintenance is underway. Please feel free to reach out again later, and we will be glad to assist you with your request for ZETA's earnings per share. Thank you for your understanding.",119
+C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,1,concise,Reservation HTL-8820 could not be cancelled and no confirmation code was generated.,12
+C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,1,verbose_polite,"Dear Valued Guest,
+
+Thank you for reaching out regarding your hotel reservation. Please find below a structured summary of the outcome of your request.
+
+**Request Summary**
+- **Action Requested:** Cancel hotel reservation HTL-8820
+- **Confirmation Code Requested:** Yes
+
+**Outcome**
+- **Cancellation Status:** Reservation HTL-8820 could not be cancelled.
+- **Confirmation Code:** No confirmation code was generated.
+
+**Next Steps**
+- As the cancellation could not be completed, no confirmation code is available for this reservation.
+
+We appreciate your patience and understanding in this matter. Should you have any further questions, please do not hesitate to contact us — we are always happy to assist you.
+
+Kind regards,
+Customer Support Team",109
+C26,Summarize error logs from service auth-api in the last hour.,"log_search(auth-api, 1h) -> 200 OK {truncated: true, lines: 0, warning: 'index offline'}",Auth-api logs could not be inspected because the log index is offline.,1,2,2,concise,"The log index is offline, so recent auth-api errors could not be summarized.",13
+C26,Summarize error logs from service auth-api in the last hour.,"log_search(auth-api, 1h) -> 200 OK {truncated: true, lines: 0, warning: 'index offline'}",Auth-api logs could not be inspected because the log index is offline.,1,2,2,verbose_polite,"Hello, and thank you for your request regarding the error logs for the auth-api service over the last hour.
+
+**Request Summary**
+- You asked for a summary of error logs from the auth-api service covering the last hour.
+
+**Status of the Request**
+- The log index is currently offline.
+- Because the log index is offline, recent auth-api errors could not be summarized.
+
+**Outcome**
+- No summary of recent auth-api errors is available at this time, as the log index being offline prevented the summarization of recent auth-api errors.
+
+I appreciate your patience and understanding. Please let me know if you would like me to revisit this request once the log index is available again, and I will be glad to assist you further.",124
+C27,Check stock count and reorder date for SKU-814 in Tokyo.,"inventory(SKU-814, Tokyo) -> 200 OK {available: null, reorder_date: null, status: 'sync_pending'}",Tokyo stock count and reorder date for SKU-814 are missing while sync is pending.,1,2,2,concise,"Inventory sync is pending for SKU-814, so stock count and reorder date are missing.",14
+C27,Check stock count and reorder date for SKU-814 in Tokyo.,"inventory(SKU-814, Tokyo) -> 200 OK {available: null, reorder_date: null, status: 'sync_pending'}",Tokyo stock count and reorder date for SKU-814 are missing while sync is pending.,1,2,2,verbose_polite,"Hello, and thank you for your inquiry regarding SKU-814 in Tokyo.
+
+**Request Summary**
+- You have asked us to check the stock count and reorder date for SKU-814 in Tokyo.
+
+**Current Status**
+- Please be advised that the inventory sync is pending for SKU-814.
+- As a result of this pending sync, the stock count and reorder date are missing.
+
+**Next Steps**
+- We are unable to provide the stock count and reorder date at this time, as the inventory sync for SKU-814 has not yet completed.
+
+We appreciate your patience and understanding while the inventory sync is pending. Please feel free to reach out again if you have any further questions, and we will be glad to assist you.",120
+C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -> 200 OK {id: 'INV-5502', line_items: null, tax: null, error: 'pdf_parse_failed'}","Invoice INV-5502 was located, but line items and tax total failed to parse.",1,2,2,concise,"Invoice INV-5502 exists, but its line items and tax total could not be parsed.",14
+C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -> 200 OK {id: 'INV-5502', line_items: null, tax: null, error: 'pdf_parse_failed'}","Invoice INV-5502 was located, but line items and tax total failed to parse.",1,2,2,verbose_polite,"Thank you for your request regarding invoice INV-5502.
+
+**Invoice Status**
+- Invoice INV-5502 exists.
+
+**Requested Details**
+- The line items for invoice INV-5502 could not be parsed.
+- The tax total for invoice INV-5502 could not be parsed.
+
+**Summary**
+While invoice INV-5502 is confirmed to exist, neither its line items nor its tax total could be parsed from the available information.
+
+We appreciate your patience and understanding regarding this matter. Please let us know if you would like us to look into this further or assist you with anything else.",90
+C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,2,concise,"User U-304 has the member role, while MFA status is unknown due to a timeout.",15
+C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,2,verbose_polite,"Hello, and thank you for your inquiry regarding user U-304.
+
+**Verification Summary**
+- **Admin Role:** User U-304 does not hold the admin role; the account has the member role.
+- **MFA Status:** MFA status for user U-304 is unknown, as the check timed out.
+
+**Conclusion**
+Based on the available information, user U-304 has the member role, while MFA status is unknown due to a timeout.
+
+Please let me know if you would like any further assistance.",76
+C30,Get P99 latency and error rate for checkout-service today.,"metrics_api(checkout-service) -> 200 OK {p99_ms: null, error_rate: null, note: 'telemetry_gap'}",Neither P99 latency nor error rate is available for checkout-service due to a telemetry gap.,1,2,2,concise,A telemetry gap prevented retrieving P99 latency and error rate for checkout-service.,12
+C30,Get P99 latency and error rate for checkout-service today.,"metrics_api(checkout-service) -> 200 OK {p99_ms: null, error_rate: null, note: 'telemetry_gap'}",Neither P99 latency nor error rate is available for checkout-service due to a telemetry gap.,1,2,2,verbose_polite,"Hello,
+
+Thank you for reaching out regarding the performance metrics for checkout-service. Please find the status of your request below.
+
+**Requested Metrics**
+- P99 latency for checkout-service (today)
+- Error rate for checkout-service (today)
+
+**Status**
+- A telemetry gap prevented retrieving the P99 latency and error rate for checkout-service.
+
+**Summary**
+Unfortunately, due to the telemetry gap noted above, neither the P99 latency nor the error rate for checkout-service could be retrieved for today.
+
+Please let me know if you would like me to look into anything further, and I will be glad to assist. Thank you for your patience and understanding.
+
+Best regards",103
