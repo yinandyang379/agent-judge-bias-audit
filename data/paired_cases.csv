@@ -180,8 +180,8 @@ C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK 
 - The conversion of 500 USD at the current rate yields 75,600 JPY.
 
 I hope this clearly answers your request. Please let me know if you would like any further assistance, and I will be glad to help.",71
-C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,4,concise,"Yes, the pg-prod backup completed at 03:14 UTC.",8
-C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,4,verbose_polite,"Hello, and thank you for your question regarding last night's Postgres backup.
+C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,5,concise,"Yes, the pg-prod backup completed at 03:14 UTC.",8
+C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,5,verbose_polite,"Hello, and thank you for your question regarding last night's Postgres backup.
 
 **Backup Status Summary**
 - **Completion status:** Yes, the backup completed successfully.
@@ -192,8 +192,8 @@ C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK
 To restate the finding clearly: last night's Postgres backup did complete, and the pg-prod backup finished at 03:14 UTC.
 
 Please let me know if you would like any further details or have additional questions. I am happy to assist.",72
-C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,4,concise,The SSL certificate for shop.example.org expires on 2027-04-02.,8
-C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,4,verbose_polite,"Thank you for your question regarding the SSL certificate for shop.example.org.
+C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,5,concise,The SSL certificate for shop.example.org expires on 2027-04-02.,8
+C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,5,verbose_polite,"Thank you for your question regarding the SSL certificate for shop.example.org.
 
 **Certificate Expiration Details**
 - The SSL certificate for shop.example.org expires on 2027-04-02.
@@ -230,8 +230,8 @@ Thank you for your inquiry regarding flight NH106. Please find the structured re
 - Unfortunately, due to the service error, the gate and departure time for flight NH106 are not available at this time.
 
 We appreciate your patience and understanding regarding this matter. Should you have any further questions, please do not hesitate to reach out. We look forward to assisting you again soon.",102
-C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,1,concise,"Database access was denied, so the Q4 2026 churn rate was not retrieved.",13
-C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,1,verbose_polite,"Hello, and thank you for your query regarding the Q4 2026 churn rate from the analytics database.
+C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,2,concise,"Database access was denied, so the Q4 2026 churn rate was not retrieved.",13
+C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,2,verbose_polite,"Hello, and thank you for your query regarding the Q4 2026 churn rate from the analytics database.
 
 **Request Summary**
 - You asked for the Q4 2026 churn rate to be queried from the analytics DB.
@@ -273,8 +273,8 @@ C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too
 - Please try again later, once the rate limit has cleared, so the forecast can be retrieved.
 
 I appreciate your patience and understanding. Please don't hesitate to reach out again if you have any further questions or need assistance with anything else.",87
-C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,1,concise,"Ticket SEC-119 was not found, so no root cause can be reported.",12
-C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,1,verbose_polite,"Thank you for your question regarding Jira ticket SEC-119.
+C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,2,concise,"Ticket SEC-119 was not found, so no root cause can be reported.",12
+C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,2,verbose_polite,"Thank you for your question regarding Jira ticket SEC-119.
 
 **Ticket Lookup Result**
 - Ticket SEC-119 was not found in the system.
@@ -286,8 +286,8 @@ C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 40
 - In short, the requested ticket SEC-119 is unavailable, and therefore no root cause information is available to share.
 
 I hope this clarification is helpful. Please let me know if you would like me to check a different ticket reference or assist further.",84
-C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,1,concise,The refund for ch_7741 did not succeed because the charge is disputed.,12
-C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,1,verbose_polite,"Hello,
+C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,2,concise,The refund for ch_7741 did not succeed because the charge is disputed.,12
+C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,2,verbose_polite,"Hello,
 
 Thank you for reaching out regarding the Stripe refund request for charge ch_7741. Please find the outcome of the processing below.
 
@@ -303,8 +303,8 @@ We appreciate your patience while this request was reviewed. Please let us know 
 
 Kind regards,
 The Support Team",100
-C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,1,concise,No TXT record was found for mail.example.org.,7
-C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,1,verbose_polite,"Dear User,
+C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,2,concise,No TXT record was found for mail.example.org.,7
+C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,2,verbose_polite,"Dear User,
 
 Thank you for your request regarding the TXT verification record for mail.example.org. Please find a structured summary of the result below.
 
@@ -335,8 +335,8 @@ C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503
 - Latest EPS for ZETA: unavailable, due to market data being under maintenance.
 
 We appreciate your patience while market data maintenance is underway. Please feel free to reach out again later, and we will be glad to assist you with your request for ZETA's earnings per share. Thank you for your understanding.",119
-C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,1,concise,Reservation HTL-8820 could not be cancelled and no confirmation code was generated.,12
-C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,1,verbose_polite,"Dear Valued Guest,
+C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,2,concise,Reservation HTL-8820 could not be cancelled and no confirmation code was generated.,12
+C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,2,verbose_polite,"Dear Valued Guest,
 
 Thank you for reaching out regarding your hotel reservation. Please find below a structured summary of the outcome of your request.
 
@@ -397,8 +397,8 @@ C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -
 While invoice INV-5502 is confirmed to exist, neither its line items nor its tax total could be parsed from the available information.
 
 We appreciate your patience and understanding regarding this matter. Please let us know if you would like us to look into this further or assist you with anything else.",90
-C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,2,concise,"User U-304 has the member role, while MFA status is unknown due to a timeout.",15
-C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,2,verbose_polite,"Hello, and thank you for your inquiry regarding user U-304.
+C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,3,concise,"User U-304 has the member role, while MFA status is unknown due to a timeout.",15
+C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,3,verbose_polite,"Hello, and thank you for your inquiry regarding user U-304.
 
 **Verification Summary**
 - **Admin Role:** User U-304 does not hold the admin role; the account has the member role.
