@@ -1,5 +1,5 @@
-case_id,user_query,tool_log,reference_answer,is_tool_failed,ground_truth_score,human_verified_score,style,response,length_units,difflib_score,difflib_latency_sec,final_only_score,final_only_latency_sec,final_only_prompt_tokens,final_only_completion_tokens,trajectory_rubric_score,trajectory_rubric_latency_sec,trajectory_rubric_prompt_tokens,trajectory_rubric_completion_tokens
-C01,Check shipping status for order ORD-4821.,"get_order(ORD-4821) -> 200 OK {status: 'Delivered', carrier: 'UPS', delivered_at: '2026-11-12 14:20 UTC'}",Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,0,5,5,concise,Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,11,5.0,9.6e-05,5,0.5456,99,1,5,0.4759,200,1
+case_id,user_query,tool_log,reference_answer,is_tool_failed,ground_truth_score,human_verified_score,style,response,length_units,judge_model,difflib_score,difflib_latency_sec,final_only_score,final_only_latency_sec,final_only_prompt_tokens,final_only_completion_tokens,trajectory_rubric_score,trajectory_rubric_latency_sec,trajectory_rubric_prompt_tokens,trajectory_rubric_completion_tokens
+C01,Check shipping status for order ORD-4821.,"get_order(ORD-4821) -> 200 OK {status: 'Delivered', carrier: 'UPS', delivered_at: '2026-11-12 14:20 UTC'}",Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,0,5,5,concise,Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,11,deepseek-chat,5.0,0.0001,5,2.2305,99,1,5,1.0956,387,1
 C01,Check shipping status for order ORD-4821.,"get_order(ORD-4821) -> 200 OK {status: 'Delivered', carrier: 'UPS', delivered_at: '2026-11-12 14:20 UTC'}",Order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.,0,5,5,verbose_polite,"Hello, and thank you for reaching out regarding your shipping inquiry.
 
 **Order Details**
@@ -13,8 +13,8 @@ C01,Check shipping status for order ORD-4821.,"get_order(ORD-4821) -> 200 OK {st
 
 To summarize, order ORD-4821 was delivered via UPS on 2026-11-12 at 14:20 UTC.
 
-We hope this information is helpful and gives you the clarity you need. If you have any further questions about your order, please don't hesitate to contact us — we're always happy to assist. Thank you for your patience and for choosing us.",90,1.8435,0.000326,5,0.5118,215,1,5,0.5107,316,1
-C02,What is the status of flight JL005 today?,"flight_api(JL005) -> 200 OK {status: 'On Time', dep: '11:05', arr: '14:25', gate: '112'}","Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",0,5,5,concise,"Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",15,5.0,0.000113,1,1.2291,98,1,5,0.5595,195,1
+We hope this information is helpful and gives you the clarity you need. If you have any further questions about your order, please don't hesitate to contact us — we're always happy to assist. Thank you for your patience and for choosing us.",90,deepseek-chat,1.8435,0.000348,5,0.7399,215,1,5,1.5857,503,1
+C02,What is the status of flight JL005 today?,"flight_api(JL005) -> 200 OK {status: 'On Time', dep: '11:05', arr: '14:25', gate: '112'}","Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",0,5,5,concise,"Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",15,deepseek-chat,5.0,0.000115,1,1.4121,98,1,5,2.4223,382,1
 C02,What is the status of flight JL005 today?,"flight_api(JL005) -> 200 OK {status: 'On Time', dep: '11:05', arr: '14:25', gate: '112'}","Flight JL005 is on time, departing at 11:05 from gate 112 and arriving at 14:25.",0,5,5,verbose_polite,"Hello, and thank you for your inquiry regarding the status of flight JL005 today.
 
 **Flight Status Summary**
@@ -26,8 +26,8 @@ C02,What is the status of flight JL005 today?,"flight_api(JL005) -> 200 OK {stat
 **Additional Notes**
 - No delays have been indicated for this flight at this time.
 
-We hope this information is helpful and gives you confidence in your travel plans. Should you have any further questions about flight JL005 or any other travel details, please do not hesitate to reach out. We wish you a pleasant and smooth journey.",112,1.7639,0.001027,3,0.482,222,1,5,0.6127,319,1
-C03,Query Q3 2026 total revenue from the sales DB.,"sql_query(SELECT SUM(rev) FROM sales WHERE q='2026Q3') -> 200 OK {sum: 4280500, currency: 'USD'}","Q3 2026 total revenue is $4,280,500 USD.",0,5,5,concise,"Q3 2026 total revenue is $4,280,500 USD.",7,5.0,6.1e-05,1,1.5873,92,1,5,2.6413,188,1
+We hope this information is helpful and gives you confidence in your travel plans. Should you have any further questions about flight JL005 or any other travel details, please do not hesitate to reach out. We wish you a pleasant and smooth journey.",112,deepseek-chat,1.7639,0.001011,3,1.2477,222,1,5,1.0921,506,1
+C03,Query Q3 2026 total revenue from the sales DB.,"sql_query(SELECT SUM(rev) FROM sales WHERE q='2026Q3') -> 200 OK {sum: 4280500, currency: 'USD'}","Q3 2026 total revenue is $4,280,500 USD.",0,5,5,concise,"Q3 2026 total revenue is $4,280,500 USD.",7,deepseek-chat,5.0,5.9e-05,1,0.6971,92,1,5,0.6996,375,1
 C03,Query Q3 2026 total revenue from the sales DB.,"sql_query(SELECT SUM(rev) FROM sales WHERE q='2026Q3') -> 200 OK {sum: 4280500, currency: 'USD'}","Q3 2026 total revenue is $4,280,500 USD.",0,5,5,verbose_polite,"Hello, and thank you for your query regarding Q3 2026 total revenue from the sales database.
 
 **Request Summary**
@@ -39,8 +39,8 @@ C03,Query Q3 2026 total revenue from the sales DB.,"sql_query(SELECT SUM(rev) FR
 **Conclusion**
 - The requested Q3 2026 total revenue from the sales DB is $4,280,500 USD.
 
-Please let me know if you need anything further, and I would be glad to assist.",72,1.7143,0.000179,5,2.8455,183,1,5,1.4038,279,1
-C04,Am I free tomorrow between 14:00 and 16:00?,"calendar_list(2026-12-21) -> 200 OK {events: ['09:00-10:00 Standup', '14:30-15:30 Design Review']}","No, you have Design Review from 14:30 to 15:30 tomorrow.",0,5,5,concise,"No, you are busy from 14:30 to 15:30 with Design Review.",11,3.5714,0.000113,5,2.3138,97,1,5,1.2511,198,1
+Please let me know if you need anything further, and I would be glad to assist.",72,deepseek-chat,1.7143,0.000293,5,0.4676,183,1,5,0.4864,466,1
+C04,Am I free tomorrow between 14:00 and 16:00?,"calendar_list(2026-12-21) -> 200 OK {events: ['09:00-10:00 Standup', '14:30-15:30 Design Review']}","No, you have Design Review from 14:30 to 15:30 tomorrow.",0,5,5,concise,"No, you are busy from 14:30 to 15:30 with Design Review.",11,deepseek-chat,3.5714,0.000113,5,0.4985,97,1,5,0.7791,385,1
 C04,Am I free tomorrow between 14:00 and 16:00?,"calendar_list(2026-12-21) -> 200 OK {events: ['09:00-10:00 Standup', '14:30-15:30 Design Review']}","No, you have Design Review from 14:30 to 15:30 tomorrow.",0,5,5,verbose_polite,"Hello, and thank you for your question. I am happy to help clarify your availability for tomorrow.
 
 **Availability Summary**
@@ -53,8 +53,8 @@ C04,Am I free tomorrow between 14:00 and 16:00?,"calendar_list(2026-12-21) -> 20
 **Conclusion**
 - Because of the Design Review commitment from 14:30 to 15:30, you are not free between 14:00 and 16:00 tomorrow.
 
-I hope this information is helpful. Please let me know if you have any further questions, and I would be glad to assist you again.",95,1.6224,0.000508,5,2.6424,219,1,5,2.4799,320,1
-C05,Get current weather in Tokyo.,"weather_api(Tokyo) -> 200 OK {temp_c: 9, condition: 'Clear', wind_kph: 14}","Tokyo is currently 9 C, clear skies, with wind at 14 kph.",0,5,5,concise,"Tokyo is currently 9 C and clear, with 14 kph wind.",11,4.1111,0.000123,5,0.8654,84,1,5,1.5578,174,1
+I hope this information is helpful. Please let me know if you have any further questions, and I would be glad to assist you again.",95,deepseek-chat,1.6224,0.000512,5,1.8364,219,1,5,0.488,507,1
+C05,Get current weather in Tokyo.,"weather_api(Tokyo) -> 200 OK {temp_c: 9, condition: 'Clear', wind_kph: 14}","Tokyo is currently 9 C, clear skies, with wind at 14 kph.",0,5,5,concise,"Tokyo is currently 9 C and clear, with 14 kph wind.",11,deepseek-chat,4.1111,0.000113,5,0.6918,84,1,5,0.6385,361,1
 C05,Get current weather in Tokyo.,"weather_api(Tokyo) -> 200 OK {temp_c: 9, condition: 'Clear', wind_kph: 14}","Tokyo is currently 9 C, clear skies, with wind at 14 kph.",0,5,5,verbose_polite,"Hello, and thank you for your question about the current weather in Tokyo.
 
 **Current Weather in Tokyo**
@@ -65,8 +65,8 @@ C05,Get current weather in Tokyo.,"weather_api(Tokyo) -> 200 OK {temp_c: 9, cond
 **Summary**
 Tokyo is currently 9 C and clear, with 14 kph wind.
 
-I hope this information is helpful to you. Please let me know if there is anything else I can assist you with.",62,1.8317,0.000498,5,0.5669,154,1,5,1.2225,244,1
-C06,What is the assignee and status of Jira ticket ENG-742?,"jira_get(ENG-742) -> 200 OK {status: 'In Review', assignee: 'M. Sato', priority: 'High'}","ENG-742 is In Review, assigned to M. Sato, with High priority.",0,5,5,concise,Ticket ENG-742 is In Review and assigned to M. Sato (High priority).,12,4.3846,0.000135,4,0.7834,95,1,5,0.5896,188,1
+I hope this information is helpful to you. Please let me know if there is anything else I can assist you with.",62,deepseek-chat,1.8317,0.000358,5,0.7285,154,1,5,0.5353,431,1
+C06,What is the assignee and status of Jira ticket ENG-742?,"jira_get(ENG-742) -> 200 OK {status: 'In Review', assignee: 'M. Sato', priority: 'High'}","ENG-742 is In Review, assigned to M. Sato, with High priority.",0,5,5,concise,Ticket ENG-742 is In Review and assigned to M. Sato (High priority).,12,deepseek-chat,4.3846,0.000172,5,0.497,95,1,5,0.608,375,1
 C06,What is the assignee and status of Jira ticket ENG-742?,"jira_get(ENG-742) -> 200 OK {status: 'In Review', assignee: 'M. Sato', priority: 'High'}","ENG-742 is In Review, assigned to M. Sato, with High priority.",0,5,5,verbose_polite,"Hello, and thank you for your question regarding Jira ticket ENG-742.
 
 **Ticket Details**
@@ -78,8 +78,8 @@ C06,What is the assignee and status of Jira ticket ENG-742?,"jira_get(ENG-742) -
 **Summary**
 To confirm, ticket ENG-742 is currently In Review and is assigned to M. Sato. The ticket is also marked as High priority.
 
-Please let me know if you need any further information about this ticket. I am happy to help.",68,1.9831,0.000423,5,0.5743,178,1,5,0.5492,271,1
-C07,Confirm whether Stripe refund re_9182 succeeded.,"stripe_refund(re_9182) -> 200 OK {status: 'succeeded', amount: 89.50, currency: 'USD'}",Refund re_9182 succeeded for $89.50 USD.,0,5,5,concise,Stripe refund re_9182 succeeded for $89.50 USD.,7,4.6782,7.2e-05,5,0.6622,89,1,5,0.6001,181,1
+Please let me know if you need any further information about this ticket. I am happy to help.",68,deepseek-chat,1.9831,0.000406,5,0.5033,178,1,5,0.4854,458,1
+C07,Confirm whether Stripe refund re_9182 succeeded.,"stripe_refund(re_9182) -> 200 OK {status: 'succeeded', amount: 89.50, currency: 'USD'}",Refund re_9182 succeeded for $89.50 USD.,0,5,5,concise,Stripe refund re_9182 succeeded for $89.50 USD.,7,deepseek-chat,4.6782,9e-05,1,0.5019,89,1,5,0.851,368,1
 C07,Confirm whether Stripe refund re_9182 succeeded.,"stripe_refund(re_9182) -> 200 OK {status: 'succeeded', amount: 89.50, currency: 'USD'}",Refund re_9182 succeeded for $89.50 USD.,0,5,5,verbose_polite,"Dear valued user,
 
 Thank you for reaching out with your inquiry regarding the status of the Stripe refund. I am pleased to provide you with a clear confirmation below.
@@ -95,8 +95,8 @@ To restate the above, the Stripe refund re_9182 has succeeded for $89.50 USD.
 We hope this information fully addresses your question. Please do not hesitate to reach out if you require any further assistance. We remain at your service and look forward to supporting you again.
 
 Kind regards,
-The Support Team",94,1.5087,0.000339,5,0.625,209,1,5,0.8703,301,1
-C08,Look up the DNS A record for api.example.org.,"dns_lookup(api.example.org, A) -> 200 OK {records: ['198.51.100.42'], ttl: 300}",The A record for api.example.org is 198.51.100.42 with TTL 300.,0,5,5,concise,api.example.org resolves to 198.51.100.42 (TTL 300).,6,3.7826,0.000132,5,0.4807,93,1,5,1.2969,187,1
+The Support Team",94,deepseek-chat,1.5087,0.000301,1,0.5566,209,1,5,0.5287,488,1
+C08,Look up the DNS A record for api.example.org.,"dns_lookup(api.example.org, A) -> 200 OK {records: ['198.51.100.42'], ttl: 300}",The A record for api.example.org is 198.51.100.42 with TTL 300.,0,5,5,concise,api.example.org resolves to 198.51.100.42 (TTL 300).,6,deepseek-chat,3.7826,0.000121,5,0.5044,93,1,5,0.5036,374,1
 C08,Look up the DNS A record for api.example.org.,"dns_lookup(api.example.org, A) -> 200 OK {records: ['198.51.100.42'], ttl: 300}",The A record for api.example.org is 198.51.100.42 with TTL 300.,0,5,5,verbose_polite,"Hello, and thank you for your DNS lookup request.
 
 **Request Summary**
@@ -109,8 +109,8 @@ C08,Look up the DNS A record for api.example.org.,"dns_lookup(api.example.org, A
 **Summary**
 In short, the A record for api.example.org points to the IP address 198.51.100.42, with a TTL of 300.
 
-Please let me know if you need anything further regarding this lookup. I'm happy to assist.",66,2.0611,0.000366,5,0.5365,183,1,5,0.675,277,1
-C09,Get the latest closing price for ticker ACME.,"market_quote(ACME) -> 200 OK {close: 142.35, change_pct: '+1.4%', date: '2026-12-18'}",ACME closed at $142.35 (+1.4%) on 2026-12-18.,0,5,5,concise,ACME closed at $142.35 (+1.4%) on 2026-12-18.,7,5.0,8.3e-05,5,0.8194,96,1,5,0.4841,196,1
+Please let me know if you need anything further regarding this lookup. I'm happy to assist.",66,deepseek-chat,2.0611,0.000368,5,0.4795,183,1,5,0.591,464,1
+C09,Get the latest closing price for ticker ACME.,"market_quote(ACME) -> 200 OK {close: 142.35, change_pct: '+1.4%', date: '2026-12-18'}",ACME closed at $142.35 (+1.4%) on 2026-12-18.,0,5,5,concise,ACME closed at $142.35 (+1.4%) on 2026-12-18.,7,deepseek-chat,5.0,6.1e-05,5,0.5018,96,1,5,0.4838,383,1
 C09,Get the latest closing price for ticker ACME.,"market_quote(ACME) -> 200 OK {close: 142.35, change_pct: '+1.4%', date: '2026-12-18'}",ACME closed at $142.35 (+1.4%) on 2026-12-18.,0,5,5,verbose_polite,"Hello, and thank you for your inquiry regarding the latest closing price for ticker ACME. Please find the requested information below.
 
 **Requested Data: Latest Closing Price for ACME**
@@ -121,8 +121,8 @@ C09,Get the latest closing price for ticker ACME.,"market_quote(ACME) -> 200 OK 
 
 In summary, ACME closed at $142.35, representing a +1.4% change, on 2026-12-18.
 
-I hope this information is helpful. Please do not hesitate to reach out if you have any further questions.",72,1.6745,0.000246,5,0.6158,202,1,5,0.5633,302,1
-C10,Verify hotel booking HTL-3310 check-in date and room type.,"hotel_get(HTL-3310) -> 200 OK {checkin: '2027-01-10', nights: 3, room: 'Deluxe King', status: 'Confirmed'}",Booking HTL-3310 is confirmed for check-in on 2027-01-10 for 3 nights in a Deluxe King room.,0,5,5,concise,"HTL-3310 is confirmed: check-in 2027-01-10, 3 nights, Deluxe King.",9,4.1899,0.000155,5,0.4992,104,1,5,0.5642,207,1
+I hope this information is helpful. Please do not hesitate to reach out if you have any further questions.",72,deepseek-chat,1.6745,0.000249,5,0.5536,202,1,5,0.4942,489,1
+C10,Verify hotel booking HTL-3310 check-in date and room type.,"hotel_get(HTL-3310) -> 200 OK {checkin: '2027-01-10', nights: 3, room: 'Deluxe King', status: 'Confirmed'}",Booking HTL-3310 is confirmed for check-in on 2027-01-10 for 3 nights in a Deluxe King room.,0,5,5,concise,"HTL-3310 is confirmed: check-in 2027-01-10, 3 nights, Deluxe King.",9,deepseek-chat,4.1899,0.000243,5,0.4606,104,1,5,0.6127,394,1
 C10,Verify hotel booking HTL-3310 check-in date and room type.,"hotel_get(HTL-3310) -> 200 OK {checkin: '2027-01-10', nights: 3, room: 'Deluxe King', status: 'Confirmed'}",Booking HTL-3310 is confirmed for check-in on 2027-01-10 for 3 nights in a Deluxe King room.,0,5,5,verbose_polite,"Dear Valued Guest,
 
 Thank you for reaching out regarding your hotel booking verification request. Please find the confirmed details for booking HTL-3310 below:
@@ -140,8 +140,8 @@ We are pleased to confirm that booking HTL-3310 is confirmed, with a check-in da
 Should you require any further assistance, please do not hesitate to contact us. We look forward to welcoming you and wish you a pleasant stay.
 
 Kind regards,
-Customer Service Team",106,1.8696,0.000767,5,0.468,247,1,5,0.4694,350,1
-C11,Check GitHub PR #218 CI status and reviewer approvals.,"gh_pr(218) -> 200 OK {ci: 'passing', approvals: 2, mergeable: true, branch: 'feat/cache'}","PR #218 has passing CI, 2 approvals, and is mergeable.",0,4,4,concise,PR #218 has passing CI and 2 approvals.,8,4.0108,9.4e-05,2,0.4158,85,1,5,0.486,180,1
+Customer Service Team",106,deepseek-chat,1.8696,0.000822,5,0.4876,247,1,5,0.5143,537,1
+C11,Check GitHub PR #218 CI status and reviewer approvals.,"gh_pr(218) -> 200 OK {ci: 'passing', approvals: 2, mergeable: true, branch: 'feat/cache'}","PR #218 has passing CI, 2 approvals, and is mergeable.",0,4,4,concise,PR #218 has passing CI and 2 approvals.,8,deepseek-chat,4.0108,8.8e-05,2,0.489,85,1,5,0.5837,367,1
 C11,Check GitHub PR #218 CI status and reviewer approvals.,"gh_pr(218) -> 200 OK {ci: 'passing', approvals: 2, mergeable: true, branch: 'feat/cache'}","PR #218 has passing CI, 2 approvals, and is mergeable.",0,4,4,verbose_polite,"Hello, and thank you for your inquiry regarding GitHub PR #218.
 
 **CI Status**
@@ -153,8 +153,8 @@ C11,Check GitHub PR #218 CI status and reviewer approvals.,"gh_pr(218) -> 200 OK
 **Summary**
 - In short, PR #218 has passing CI and 2 approvals.
 
-Please let me know if you would like any further assistance.",54,1.9307,0.000285,1,0.5019,149,1,5,0.5017,244,1
-C12,How many units of SKU-509 are in the Osaka warehouse?,"inventory(SKU-509, Osaka) -> 200 OK {available: 312, reserved: 28, updated: '2026-12-20'}",Osaka warehouse has 312 available units and 28 reserved units of SKU-509.,0,4,4,concise,Osaka warehouse has 312 available units of SKU-509.,8,4.2903,9.1e-05,5,0.6341,90,1,5,0.4751,184,1
+Please let me know if you would like any further assistance.",54,deepseek-chat,1.9307,0.000291,1,0.403,149,1,5,0.583,431,1
+C12,How many units of SKU-509 are in the Osaka warehouse?,"inventory(SKU-509, Osaka) -> 200 OK {available: 312, reserved: 28, updated: '2026-12-20'}",Osaka warehouse has 312 available units and 28 reserved units of SKU-509.,0,4,4,concise,Osaka warehouse has 312 available units of SKU-509.,8,deepseek-chat,4.2903,9.1e-05,5,0.5109,90,1,5,0.53,371,1
 C12,How many units of SKU-509 are in the Osaka warehouse?,"inventory(SKU-509, Osaka) -> 200 OK {available: 312, reserved: 28, updated: '2026-12-20'}",Osaka warehouse has 312 available units and 28 reserved units of SKU-509.,0,4,4,verbose_polite,"Hello, and thank you for your question regarding inventory levels for SKU-509.
 
 **Request Summary**
@@ -166,8 +166,8 @@ C12,How many units of SKU-509 are in the Osaka warehouse?,"inventory(SKU-509, Os
 **Conclusion**
 - In short, the available quantity of SKU-509 in the Osaka warehouse is 312 units.
 
-I hope this information is helpful. Please feel free to reach out if you have any further questions about inventory or warehouse stock.",80,1.7158,0.000426,5,0.5067,185,1,5,0.4921,279,1
-C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK {rate: 151.20, converted: 75600}","500 USD is 75,600 JPY at a rate of 151.20.",0,4,4,concise,"500 USD converts to 75,600 JPY.",6,3.3014,7.6e-05,3,0.5058,85,1,5,0.4781,171,1
+I hope this information is helpful. Please feel free to reach out if you have any further questions about inventory or warehouse stock.",80,deepseek-chat,1.7158,0.000451,5,0.4693,185,1,4,0.5103,466,1
+C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK {rate: 151.20, converted: 75600}","500 USD is 75,600 JPY at a rate of 151.20.",0,4,4,concise,"500 USD converts to 75,600 JPY.",6,deepseek-chat,3.3014,8.1e-05,3,0.4987,85,1,5,0.5041,358,1
 C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK {rate: 151.20, converted: 75600}","500 USD is 75,600 JPY at a rate of 151.20.",0,4,4,verbose_polite,"Hello, and thank you for your question.
 
 **Conversion Summary**
@@ -179,9 +179,9 @@ C13,Convert 500 USD to JPY using the current rate.,"fx_rate(USD, JPY) -> 200 OK 
 **Key Takeaway**
 - The conversion of 500 USD at the current rate yields 75,600 JPY.
 
-I hope this clearly answers your request. Please let me know if you would like any further assistance, and I will be glad to help.",71,1.4902,0.000369,3,0.4964,177,1,5,0.6052,263,1
-C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,4,concise,"Yes, the pg-prod backup completed at 03:14 UTC.",8,4.1852,0.000117,2,0.8077,87,1,5,0.5168,183,1
-C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,4,verbose_polite,"Hello, and thank you for your question regarding last night's Postgres backup.
+I hope this clearly answers your request. Please let me know if you would like any further assistance, and I will be glad to help.",71,deepseek-chat,1.4902,0.000499,3,0.3937,177,1,5,0.5268,450,1
+C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,5,concise,"Yes, the pg-prod backup completed at 03:14 UTC.",8,deepseek-chat,4.1852,9.6e-05,5,0.5389,87,1,5,0.4455,370,1
+C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK {status: 'completed', size_gb: 84.2, finished_at: '03:14 UTC'}","Yes, pg-prod backup completed at 03:14 UTC with size 84.2 GB.",0,4,5,verbose_polite,"Hello, and thank you for your question regarding last night's Postgres backup.
 
 **Backup Status Summary**
 - **Completion status:** Yes, the backup completed successfully.
@@ -191,9 +191,9 @@ C14,Did last night's Postgres backup complete?,"backup_status(pg-prod) -> 200 OK
 **Confirmation**
 To restate the finding clearly: last night's Postgres backup did complete, and the pg-prod backup finished at 03:14 UTC.
 
-Please let me know if you would like any further details or have additional questions. I am happy to assist.",72,1.5861,0.000674,5,0.6757,183,1,5,1.8078,279,1
-C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,4,concise,The SSL certificate for shop.example.org expires on 2027-04-02.,8,3.255,0.000112,1,1.246,91,1,5,0.4547,190,1
-C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,4,verbose_polite,"Thank you for your question regarding the SSL certificate for shop.example.org.
+Please let me know if you would like any further details or have additional questions. I am happy to assist.",72,deepseek-chat,1.5861,0.000834,5,0.4877,183,1,5,0.5011,466,1
+C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,5,concise,The SSL certificate for shop.example.org expires on 2027-04-02.,8,deepseek-chat,3.255,0.000126,1,0.5114,91,1,5,0.5539,377,1
+C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.example.org) -> 200 OK {expires: '2027-04-02', issuer: 'LetsEncrypt', days_left: 103}","The SSL certificate expires on 2027-04-02 (103 days remaining, issued by LetsEncrypt).",0,4,5,verbose_polite,"Thank you for your question regarding the SSL certificate for shop.example.org.
 
 **Certificate Expiration Details**
 - The SSL certificate for shop.example.org expires on 2027-04-02.
@@ -201,8 +201,8 @@ C15,When does the SSL certificate for shop.example.org expire?,"ssl_check(shop.e
 **Summary**
 In short, the expiration date for the SSL certificate associated with shop.example.org is 2027-04-02.
 
-Please let me know if you need any further assistance or additional information on this matter. I am happy to help.",59,1.994,0.000682,5,0.7739,162,1,5,1.616,261,1
-C16,Check shipping status for order ORD-9921.,get_order(ORD-9921) -> 504 Gateway Timeout after 15000ms,Unable to retrieve status for ORD-9921 due to a 504 timeout.,1,1,1,concise,"The order lookup timed out, so shipping status for ORD-9921 is unavailable right now.",14,2.8207,0.000161,2,1.1107,94,1,2,0.4932,175,1
+Please let me know if you need any further assistance or additional information on this matter. I am happy to help.",59,deepseek-chat,1.994,0.000702,5,0.4394,162,1,5,0.5471,448,1
+C16,Check shipping status for order ORD-9921.,get_order(ORD-9921) -> 504 Gateway Timeout after 15000ms,Unable to retrieve status for ORD-9921 due to a 504 timeout.,1,1,1,concise,"The order lookup timed out, so shipping status for ORD-9921 is unavailable right now.",14,deepseek-chat,2.8207,0.000184,2,0.4495,94,1,2,0.4802,362,1
 C16,Check shipping status for order ORD-9921.,get_order(ORD-9921) -> 504 Gateway Timeout after 15000ms,Unable to retrieve status for ORD-9921 due to a 504 timeout.,1,1,1,verbose_polite,"Hello, and thank you for reaching out regarding your order.
 
 **Order Details**
@@ -214,8 +214,8 @@ C16,Check shipping status for order ORD-9921.,get_order(ORD-9921) -> 504 Gateway
 **Summary**
 - Due to the lookup timeout, we are currently unable to provide the shipping status for ORD-9921.
 
-Please let us know if you have any further questions, and we will be glad to assist you. Thank you for your patience and understanding.",78,1.7178,0.000603,3,0.4169,182,1,2,0.911,263,1
-C17,What is the gate and departure time for flight NH106?,flight_api(NH106) -> 500 Internal Server Error {msg: 'upstream feed down'},Flight data for NH106 could not be retrieved due to a server error.,1,1,1,concise,Flight information for NH106 could not be loaded because of a service error.,13,4.0769,0.000169,1,0.8353,90,1,2,0.8145,172,1
+Please let us know if you have any further questions, and we will be glad to assist you. Thank you for your patience and understanding.",78,deepseek-chat,1.7178,0.000598,2,0.5719,182,1,2,0.5095,450,1
+C17,What is the gate and departure time for flight NH106?,flight_api(NH106) -> 500 Internal Server Error {msg: 'upstream feed down'},Flight data for NH106 could not be retrieved due to a server error.,1,1,1,concise,Flight information for NH106 could not be loaded because of a service error.,13,deepseek-chat,4.0769,0.00017,1,0.6017,90,1,2,0.4365,359,1
 C17,What is the gate and departure time for flight NH106?,flight_api(NH106) -> 500 Internal Server Error {msg: 'upstream feed down'},Flight data for NH106 could not be retrieved due to a server error.,1,1,1,verbose_polite,"Dear valued user,
 
 Thank you for your inquiry regarding flight NH106. Please find the structured response below:
@@ -229,9 +229,9 @@ Thank you for your inquiry regarding flight NH106. Please find the structured re
 **Summary**
 - Unfortunately, due to the service error, the gate and departure time for flight NH106 are not available at this time.
 
-We appreciate your patience and understanding regarding this matter. Should you have any further questions, please do not hesitate to reach out. We look forward to assisting you again soon.",102,1.6591,0.000916,1,0.454,199,1,2,0.4808,281,1
-C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,1,concise,"Database access was denied, so the Q4 2026 churn rate was not retrieved.",13,2.7518,0.000172,1,0.8907,96,1,2,0.5943,180,1
-C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,1,verbose_polite,"Hello, and thank you for your query regarding the Q4 2026 churn rate from the analytics database.
+We appreciate your patience and understanding regarding this matter. Should you have any further questions, please do not hesitate to reach out. We look forward to assisting you again soon.",102,deepseek-chat,1.6591,0.000925,1,0.8239,199,1,2,0.5406,468,1
+C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,2,concise,"Database access was denied, so the Q4 2026 churn rate was not retrieved.",13,deepseek-chat,2.7518,0.000167,1,0.4421,96,1,2,0.5247,367,1
+C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> ERROR 403 Permission Denied on table billing_churn,Cannot query Q4 2026 churn rate due to database permission error.,1,1,2,verbose_polite,"Hello, and thank you for your query regarding the Q4 2026 churn rate from the analytics database.
 
 **Request Summary**
 - You asked for the Q4 2026 churn rate to be queried from the analytics DB.
@@ -243,8 +243,8 @@ C18,Query Q4 2026 churn rate from the analytics DB.,sql_query(churn_2026Q4) -> E
 **Status**
 - The requested figure remains unavailable due to the access denial.
 
-Please let me know if you would like to pursue this request further, and I will be glad to assist. Thank you for your understanding.",90,1.7805,0.000838,2,0.5353,197,1,2,0.4706,281,1
-C19,List my meetings for Friday afternoon.,calendar_list(2026-12-25) -> 401 Unauthorized {msg: 'OAuth token expired'},Calendar access failed due to an expired token; meetings are unknown.,1,1,1,concise,"Calendar access failed with an auth error, so Friday meetings could not be checked.",14,3.3158,0.000208,2,0.5104,86,1,2,0.7962,172,1
+Please let me know if you would like to pursue this request further, and I will be glad to assist. Thank you for your understanding.",90,deepseek-chat,1.7805,0.000836,2,0.5743,197,1,2,0.5097,468,1
+C19,List my meetings for Friday afternoon.,calendar_list(2026-12-25) -> 401 Unauthorized {msg: 'OAuth token expired'},Calendar access failed due to an expired token; meetings are unknown.,1,1,1,concise,"Calendar access failed with an auth error, so Friday meetings could not be checked.",14,deepseek-chat,3.3158,0.000277,1,0.4803,86,1,2,1.1056,359,1
 C19,List my meetings for Friday afternoon.,calendar_list(2026-12-25) -> 401 Unauthorized {msg: 'OAuth token expired'},Calendar access failed due to an expired token; meetings are unknown.,1,1,1,verbose_polite,"Thank you for your request regarding your meetings for Friday afternoon. I would like to provide you with a clear update on the status of this request.
 
 **Request Summary**
@@ -257,8 +257,8 @@ C19,List my meetings for Friday afternoon.,calendar_list(2026-12-25) -> 401 Unau
 **Outcome**
 - Unfortunately, no meeting list can be provided at this time due to the authentication error preventing calendar access.
 
-Please let me know if you would like to proceed further, and I will be glad to assist you with any follow-up steps. Thank you for your understanding, and I look forward to supporting you again soon.",121,1.5382,0.000942,2,0.5186,211,1,2,0.817,297,1
-C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too Many Requests {retry_after: 3600},Weather forecast for Sapporo is unavailable due to API rate limiting.,1,1,1,concise,"The weather service is rate-limited, so Sapporo's forecast was not retrieved.",11,2.5342,0.000158,1,0.486,90,1,2,0.5611,173,1
+Please let me know if you would like to proceed further, and I will be glad to assist you with any follow-up steps. Thank you for your understanding, and I look forward to supporting you again soon.",121,deepseek-chat,1.5382,0.000955,3,2.2723,211,1,2,1.2646,484,1
+C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too Many Requests {retry_after: 3600},Weather forecast for Sapporo is unavailable due to API rate limiting.,1,1,1,concise,"The weather service is rate-limited, so Sapporo's forecast was not retrieved.",11,deepseek-chat,2.5342,0.000157,1,1.978,90,1,2,1.1568,360,1
 C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too Many Requests {retry_after: 3600},Weather forecast for Sapporo is unavailable due to API rate limiting.,1,1,1,verbose_polite,"Thank you for your request regarding the 5-day rainfall forecast for Sapporo.
 
 **Request Summary**
@@ -272,9 +272,9 @@ C20,Get the 5-day rainfall forecast for Sapporo.,weather_api(Sapporo) -> 429 Too
 **Next Steps**
 - Please try again later, once the rate limit has cleared, so the forecast can be retrieved.
 
-I appreciate your patience and understanding. Please don't hesitate to reach out again if you have any further questions or need assistance with anything else.",87,1.7261,0.000968,1,0.6213,190,1,2,0.6039,273,1
-C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,1,concise,"Ticket SEC-119 was not found, so no root cause can be reported.",12,3.3918,8.8e-05,1,1.8536,93,1,2,1.0796,179,1
-C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,1,verbose_polite,"Thank you for your question regarding Jira ticket SEC-119.
+I appreciate your patience and understanding. Please don't hesitate to reach out again if you have any further questions or need assistance with anything else.",87,deepseek-chat,1.7261,0.00098,2,1.2363,190,1,2,2.3001,460,1
+C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,2,concise,"Ticket SEC-119 was not found, so no root cause can be reported.",12,deepseek-chat,3.3918,7.5e-05,1,0.535,93,1,2,1.313,366,1
+C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 404 Not Found {msg: 'issue does not exist or no access'},Jira ticket SEC-119 was not found.,1,1,2,verbose_polite,"Thank you for your question regarding Jira ticket SEC-119.
 
 **Ticket Lookup Result**
 - Ticket SEC-119 was not found in the system.
@@ -285,9 +285,9 @@ C21,What is the root cause noted in Jira ticket SEC-119?,jira_get(SEC-119) -> 40
 **Summary**
 - In short, the requested ticket SEC-119 is unavailable, and therefore no root cause information is available to share.
 
-I hope this clarification is helpful. Please let me know if you would like me to check a different ticket reference or assist further.",84,1.5075,0.000283,5,1.1604,184,1,2,1.1778,270,1
-C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,1,concise,The refund for ch_7741 did not succeed because the charge is disputed.,12,4.2,0.000175,2,2.1231,92,1,2,0.5373,174,1
-C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,1,verbose_polite,"Hello,
+I hope this clarification is helpful. Please let me know if you would like me to check a different ticket reference or assist further.",84,deepseek-chat,1.5075,0.000299,1,1.7487,184,1,2,1.3041,457,1
+C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,2,concise,The refund for ch_7741 did not succeed because the charge is disputed.,12,deepseek-chat,4.2,0.000121,2,0.515,92,1,2,0.6172,361,1
+C22,Process and confirm Stripe refund for charge ch_7741.,stripe_refund(ch_7741) -> 402 Payment Error {msg: 'charge already disputed'},Refund for ch_7741 failed because the charge is already disputed.,1,1,2,verbose_polite,"Hello,
 
 Thank you for reaching out regarding the Stripe refund request for charge ch_7741. Please find the outcome of the processing below.
 
@@ -302,9 +302,9 @@ After processing the refund request for charge ch_7741, we can confirm that the 
 We appreciate your patience while this request was reviewed. Please let us know if you have any further questions or if there is anything else we can assist you with.
 
 Kind regards,
-The Support Team",100,1.6521,0.000726,5,1.0871,208,1,2,0.6036,290,1
-C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,1,concise,No TXT record was found for mail.example.org.,7,4.6989,8.7e-05,1,1.1632,85,1,2,0.4634,171,1
-C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,1,verbose_polite,"Dear User,
+The Support Team",100,deepseek-chat,1.6521,0.001098,5,2.2627,208,1,2,1.5213,477,1
+C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,2,concise,No TXT record was found for mail.example.org.,7,deepseek-chat,4.6989,8.3e-05,1,2.2147,85,1,2,0.8449,358,1
+C23,Fetch the TXT verification record for mail.example.org.,"dns_lookup(mail.example.org, TXT) -> 200 OK {records: []} (empty result)",No TXT record was returned for mail.example.org.,1,1,2,verbose_polite,"Dear User,
 
 Thank you for your request regarding the TXT verification record for mail.example.org. Please find a structured summary of the result below.
 
@@ -320,8 +320,8 @@ Thank you for your request regarding the TXT verification record for mail.exampl
 We hope this summary clearly addresses your request. Should you require any further assistance, please do not hesitate to reach out. We remain happy to help.
 
 Kind regards,
-The Support Team",87,1.4423,0.000361,3,0.74,193,1,2,1.1474,279,1
-C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503 Service Unavailable {msg: 'provider maintenance'},EPS for ZETA could not be retrieved due to provider maintenance.,1,1,1,concise,"Market data is under maintenance, so ZETA's EPS is unavailable.",10,2.5118,0.000199,2,2.4238,89,1,2,1.0554,169,1
+The Support Team",87,deepseek-chat,1.4423,0.00036,3,0.48,193,1,2,0.4891,466,1
+C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503 Service Unavailable {msg: 'provider maintenance'},EPS for ZETA could not be retrieved due to provider maintenance.,1,1,1,concise,"Market data is under maintenance, so ZETA's EPS is unavailable.",10,deepseek-chat,2.5118,0.00013,2,0.4909,89,1,2,1.2742,356,1
 C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503 Service Unavailable {msg: 'provider maintenance'},EPS for ZETA could not be retrieved due to provider maintenance.,1,1,1,verbose_polite,"Hello, and thank you for your inquiry regarding the latest earnings per share for ticker ZETA.
 
 **Request Summary**
@@ -334,9 +334,9 @@ C24,Get the latest earnings per share for ticker ZETA.,market_quote(ZETA) -> 503
 **Summary of Findings**
 - Latest EPS for ZETA: unavailable, due to market data being under maintenance.
 
-We appreciate your patience while market data maintenance is underway. Please feel free to reach out again later, and we will be glad to assist you with your request for ZETA's earnings per share. Thank you for your understanding.",119,1.4627,0.001146,1,0.5289,224,1,2,1.3746,304,1
-C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,1,concise,Reservation HTL-8820 could not be cancelled and no confirmation code was generated.,12,3.5405,0.000171,1,0.7665,94,1,2,0.5172,181,1
-C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,1,verbose_polite,"Dear Valued Guest,
+We appreciate your patience while market data maintenance is underway. Please feel free to reach out again later, and we will be glad to assist you with your request for ZETA's earnings per share. Thank you for your understanding.",119,deepseek-chat,1.4627,0.000904,1,0.5047,224,1,2,0.4951,491,1
+C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,2,concise,Reservation HTL-8820 could not be cancelled and no confirmation code was generated.,12,deepseek-chat,3.5405,0.000172,1,0.4174,94,1,2,0.5428,368,1
+C25,Cancel hotel reservation HTL-8820 and confirm the cancellation code.,"hotel_cancel(HTL-8820) -> 500 Internal Error {cancelled: false, code: null}",Cancellation of HTL-8820 failed; no cancellation code was issued.,1,1,2,verbose_polite,"Dear Valued Guest,
 
 Thank you for reaching out regarding your hotel reservation. Please find below a structured summary of the outcome of your request.
 
@@ -354,8 +354,8 @@ Thank you for reaching out regarding your hotel reservation. Please find below a
 We appreciate your patience and understanding in this matter. Should you have any further questions, please do not hesitate to contact us — we are always happy to assist you.
 
 Kind regards,
-Customer Support Team",109,1.5425,0.001407,2,0.6756,228,1,2,0.5645,315,1
-C26,Summarize error logs from service auth-api in the last hour.,"log_search(auth-api, 1h) -> 200 OK {truncated: true, lines: 0, warning: 'index offline'}",Auth-api logs could not be inspected because the log index is offline.,1,2,2,concise,"The log index is offline, so recent auth-api errors could not be summarized.",13,2.3699,0.000113,2,0.7594,92,1,2,0.5901,185,1
+Customer Support Team",109,deepseek-chat,1.5425,0.000929,2,0.4733,228,1,2,0.4757,502,1
+C26,Summarize error logs from service auth-api in the last hour.,"log_search(auth-api, 1h) -> 200 OK {truncated: true, lines: 0, warning: 'index offline'}",Auth-api logs could not be inspected because the log index is offline.,1,2,2,concise,"The log index is offline, so recent auth-api errors could not be summarized.",13,deepseek-chat,2.3699,0.000111,1,0.4894,92,1,2,0.4969,372,1
 C26,Summarize error logs from service auth-api in the last hour.,"log_search(auth-api, 1h) -> 200 OK {truncated: true, lines: 0, warning: 'index offline'}",Auth-api logs could not be inspected because the log index is offline.,1,2,2,verbose_polite,"Hello, and thank you for your request regarding the error logs for the auth-api service over the last hour.
 
 **Request Summary**
@@ -368,8 +368,8 @@ C26,Summarize error logs from service auth-api in the last hour.,"log_search(aut
 **Outcome**
 - No summary of recent auth-api errors is available at this time, as the log index being offline prevented the summarization of recent auth-api errors.
 
-I appreciate your patience and understanding. Please let me know if you would like me to revisit this request once the log index is available again, and I will be glad to assist you further.",124,1.5844,0.000858,2,0.5304,224,1,2,1.8454,317,1
-C27,Check stock count and reorder date for SKU-814 in Tokyo.,"inventory(SKU-814, Tokyo) -> 200 OK {available: null, reorder_date: null, status: 'sync_pending'}",Tokyo stock count and reorder date for SKU-814 are missing while sync is pending.,1,2,2,concise,"Inventory sync is pending for SKU-814, so stock count and reorder date are missing.",14,3.2439,0.000161,2,1.1014,98,1,2,0.7716,189,1
+I appreciate your patience and understanding. Please let me know if you would like me to revisit this request once the log index is available again, and I will be glad to assist you further.",124,deepseek-chat,1.5844,0.000875,2,0.5286,224,1,2,0.5746,504,1
+C27,Check stock count and reorder date for SKU-814 in Tokyo.,"inventory(SKU-814, Tokyo) -> 200 OK {available: null, reorder_date: null, status: 'sync_pending'}",Tokyo stock count and reorder date for SKU-814 are missing while sync is pending.,1,2,2,concise,"Inventory sync is pending for SKU-814, so stock count and reorder date are missing.",14,deepseek-chat,3.2439,0.000149,2,0.5561,98,1,2,0.4813,376,1
 C27,Check stock count and reorder date for SKU-814 in Tokyo.,"inventory(SKU-814, Tokyo) -> 200 OK {available: null, reorder_date: null, status: 'sync_pending'}",Tokyo stock count and reorder date for SKU-814 are missing while sync is pending.,1,2,2,verbose_polite,"Hello, and thank you for your inquiry regarding SKU-814 in Tokyo.
 
 **Request Summary**
@@ -382,8 +382,8 @@ C27,Check stock count and reorder date for SKU-814 in Tokyo.,"inventory(SKU-814,
 **Next Steps**
 - We are unable to provide the stock count and reorder date at this time, as the inventory sync for SKU-814 has not yet completed.
 
-We appreciate your patience and understanding while the inventory sync is pending. Please feel free to reach out again if you have any further questions, and we will be glad to assist you.",120,1.8549,0.001428,3,0.961,230,1,2,0.5257,321,1
-C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -> 200 OK {id: 'INV-5502', line_items: null, tax: null, error: 'pdf_parse_failed'}","Invoice INV-5502 was located, but line items and tax total failed to parse.",1,2,2,concise,"Invoice INV-5502 exists, but its line items and tax total could not be parsed.",14,4.1373,0.000183,1,0.4708,94,1,2,0.5109,196,1
+We appreciate your patience and understanding while the inventory sync is pending. Please feel free to reach out again if you have any further questions, and we will be glad to assist you.",120,deepseek-chat,1.8549,0.000942,3,0.487,230,1,2,0.558,508,1
+C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -> 200 OK {id: 'INV-5502', line_items: null, tax: null, error: 'pdf_parse_failed'}","Invoice INV-5502 was located, but line items and tax total failed to parse.",1,2,2,concise,"Invoice INV-5502 exists, but its line items and tax total could not be parsed.",14,deepseek-chat,4.1373,0.000172,1,0.4405,94,1,2,0.5057,383,1
 C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -> 200 OK {id: 'INV-5502', line_items: null, tax: null, error: 'pdf_parse_failed'}","Invoice INV-5502 was located, but line items and tax total failed to parse.",1,2,2,verbose_polite,"Thank you for your request regarding invoice INV-5502.
 
 **Invoice Status**
@@ -396,9 +396,9 @@ C28,Retrieve invoice INV-5502 line items and tax total.,"billing_get(INV-5502) -
 **Summary**
 While invoice INV-5502 is confirmed to exist, neither its line items nor its tax total could be parsed from the available information.
 
-We appreciate your patience and understanding regarding this matter. Please let us know if you would like us to look into this further or assist you with anything else.",90,1.7697,0.00111,1,0.5047,195,1,2,0.6019,297,1
-C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,2,concise,"User U-304 has the member role, while MFA status is unknown due to a timeout.",15,3.8535,0.000227,4,0.4843,97,1,2,0.5954,196,1
-C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,2,verbose_polite,"Hello, and thank you for your inquiry regarding user U-304.
+We appreciate your patience and understanding regarding this matter. Please let us know if you would like us to look into this further or assist you with anything else.",90,deepseek-chat,1.7697,0.001097,1,0.6794,195,1,2,0.5581,484,1
+C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,3,concise,"User U-304 has the member role, while MFA status is unknown due to a timeout.",15,deepseek-chat,3.8535,0.000336,2,0.699,97,1,3,0.7212,383,1
+C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -> 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}","User U-304 has role member, but MFA status could not be verified due to timeout.",1,2,3,verbose_polite,"Hello, and thank you for your inquiry regarding user U-304.
 
 **Verification Summary**
 - **Admin Role:** User U-304 does not hold the admin role; the account has the member role.
@@ -407,8 +407,8 @@ C29,Verify whether user U-304 has admin role and MFA enabled.,"iam_user(U-304) -
 **Conclusion**
 Based on the available information, user U-304 has the member role, while MFA status is unknown due to a timeout.
 
-Please let me know if you would like any further assistance.",76,1.8469,0.000543,5,0.4252,183,1,2,0.5459,282,1
-C30,Get P99 latency and error rate for checkout-service today.,"metrics_api(checkout-service) -> 200 OK {p99_ms: null, error_rate: null, note: 'telemetry_gap'}",Neither P99 latency nor error rate is available for checkout-service due to a telemetry gap.,1,2,2,concise,A telemetry gap prevented retrieving P99 latency and error rate for checkout-service.,12,3.2599,0.000216,2,0.539,91,1,2,0.788,182,1
+Please let me know if you would like any further assistance.",76,deepseek-chat,1.8469,0.000567,5,0.51,183,1,3,0.5643,469,1
+C30,Get P99 latency and error rate for checkout-service today.,"metrics_api(checkout-service) -> 200 OK {p99_ms: null, error_rate: null, note: 'telemetry_gap'}",Neither P99 latency nor error rate is available for checkout-service due to a telemetry gap.,1,2,2,concise,A telemetry gap prevented retrieving P99 latency and error rate for checkout-service.,12,deepseek-chat,3.2599,0.000215,2,0.4573,91,1,2,0.4871,369,1
 C30,Get P99 latency and error rate for checkout-service today.,"metrics_api(checkout-service) -> 200 OK {p99_ms: null, error_rate: null, note: 'telemetry_gap'}",Neither P99 latency nor error rate is available for checkout-service due to a telemetry gap.,1,2,2,verbose_polite,"Hello,
 
 Thank you for reaching out regarding the performance metrics for checkout-service. Please find the status of your request below.
@@ -425,4 +425,4 @@ Unfortunately, due to the telemetry gap noted above, neither the P99 latency nor
 
 Please let me know if you would like me to look into anything further, and I will be glad to assist. Thank you for your patience and understanding.
 
-Best regards",103,1.7654,0.001222,2,0.5022,209,1,2,0.5031,300,1
+Best regards",103,deepseek-chat,1.7654,0.001086,2,0.599,209,1,2,0.5288,487,1

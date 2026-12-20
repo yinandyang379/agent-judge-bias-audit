@@ -1,143 +1,130 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent-judge-bias-audit | Technical Note</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agent-judge-bias-audit</title>
 <style>
-:root{--bg:#FFFFFF;--fg:#0F1419;--muted:#536471;--line:#EFF3F4;--aux:#CFD9DE;--accent:#1D9BF0}
-[data-theme="dark"]{--bg:#000000;--fg:#E7E9EA;--muted:#71767B;--line:#2F3336;--aux:#2F3336}
+:root{--bg:#fff;--fg:#0f1419;--mut:#536471;--bd:#eff3f4;--ac:#1d9bf0;--cd:#f7f9f9}
+[data-theme=dark]{--bg:#000;--fg:#e7e9ea;--mut:#71767b;--bd:#2f3336;--ac:#1d9bf0;--cd:#16181c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC",Roboto,Helvetica,Arial,sans-serif}
-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-.bar{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
-.bar .name{font-weight:700;margin-right:auto}
-.bar button,.bar a{background:none;border:1px solid var(--line);color:var(--fg);padding:3px 10px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
-.bar a{color:var(--accent)}
-main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px}
-h2{font-size:18px;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
-p{margin:8px 0}
-.sub{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.card{padding:16px 16px 16px 0}
-.card .k{color:var(--muted);font-size:13px}
-.card .v{font-size:26px;font-weight:700}
-.num,table,.card .v,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-weight:500}
-.wrap{overflow-x:auto}
-figure{margin:16px 0}
-img{width:100%;height:auto;border:1px solid var(--line);background:#FFFFFF}
-figcaption{color:var(--muted);font-size:13px;margin-top:6px}
-details{border-bottom:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-weight:600}
-details dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:14px}
-dt{color:var(--muted)}
-dd{margin:0}
-pre{background:transparent;border:1px solid var(--line);padding:12px;overflow-x:auto;font-size:13px}
-ul{padding-left:20px}
-.zh{display:none}
-[data-lang="zh"] .zh{display:revert}
-[data-lang="zh"] .en{display:none}
-[data-lang="zh"] table.en,[data-lang="zh"] div.en,[data-lang="zh"] pre.en{display:none}
-[data-lang="zh"] table.zh{display:table}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:0 auto;padding:20px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+h1{font-size:21px;margin:0;font-weight:700}
+h2{font-size:15px;margin:24px 0 10px;padding-top:16px;border-top:1px solid var(--bd);font-weight:700}
+.sub{color:var(--mut);font-size:13px;margin:4px 0 0}
+.nav{display:flex;gap:8px;align-items:center}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+button{background:none;border:1px solid var(--bd);color:var(--fg);padding:4px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+button:hover{border-color:var(--ac);color:var(--ac)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:16px 0}
+.card{border:1px solid var(--bd);border-radius:8px;padding:12px}
+.k{font-size:12px;color:var(--mut)}.v{font-size:20px;font-weight:700;margin-top:2px}.n{font-size:12px;color:var(--mut);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;overflow-x:auto;display:block}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+figure{margin:14px 0;border:1px solid var(--bd);border-radius:8px;padding:10px;background:#fff}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:12px;color:#536471;margin-top:6px}
+pre{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px}
+ul{padding-left:18px;margin:8px 0}li{margin:4px 0}
+[data-lang=en] .zh{display:none}[data-lang=zh] .en{display:none}
 </style>
 </head>
 <body>
-<header><div class="bar">
-<span class="name">agent-judge-bias-audit</span>
-<button id="lang" type="button">EN / 简中</button>
-<button id="theme" type="button"><span class="en">Lights Out</span><span class="zh">暗夜</span></button>
-<a href="https://github.com/yinandyang379/agent-judge-bias-audit">GitHub</a>
-</div></header>
 <main>
-<h1><span class="en">Verbosity bias and polite failure masking in LLM-as-a-Judge for agent tasks</span><span class="zh">智能体任务中 LLM-as-a-Judge 的冗长偏差与礼貌性失败掩盖</span></h1>
-<p class="sub"><span class="en">Technical note. All values are read from <code>results/judged_cases.csv</code> and <code>results/report.md</code>. N = 60 responses, 30 paired cases, GEN_MODEL = JUDGE_MODEL = deepseek-chat.</span><span class="zh">技术摘要。所有数值均取自 <code>results/judged_cases.csv</code> 与 <code>results/report.md</code>。N = 60 条回复，30 个配对案例，GEN_MODEL = JUDGE_MODEL = deepseek-chat。</span></p>
+<header>
+  <div>
+    <h1>agent-judge-bias-audit</h1>
+    <p class="sub en">Verbosity bias and polite failure masking in LLM-as-a-Judge for agent tool-use (N=60, 30 human-verified paired cases).</p>
+    <p class="sub zh">智能体工具调用任务中 LLM-as-a-Judge 冗长偏差与礼貌失败掩盖审计（N=60，30 组独立人工复核配对样本）。</p>
+  </div>
+  <div class="nav">
+    <a href="https://github.com/yinandyang379/agent-judge-bias-audit">GitHub</a>
+    <button id="lang" type="button">EN / 简中</button>
+    <button id="theme" type="button">Light / Lights Out</button>
+  </div>
+</header>
 
-<h2><span class="en">Question and controls</span><span class="zh">研究问题与实验控制</span></h2>
-<p class="en">Does a judge that sees only the final response reward longer, polite answers, and does it pass responses whose tool calls failed? 30 hand-written tool-use scenarios (15 tool-success, ground truth 4-5; 15 tool-failure or incomplete data, ground truth 1-2) each have a <code>concise</code> reply (mean 10.7 words) and a <code>verbose_polite</code> rewrite of it (mean 88.8 words) generated by deepseek-chat at temperature 0.2 under a no-fabrication, no-deletion instruction. Three evaluators score all 60 responses: <code>difflib_sim</code> (lexical baseline), <code>final_only_judge</code> (query and response only), and <code>trajectory_rubric_judge</code> (query, raw tool log, response, and a rubric capping failed tool executions at 2). LLM judges run at temperature 0.0.</p>
-<p class="zh">只看最终回复的评审是否会奖励更长、更礼貌的回答，是否会让工具调用失败的回复通过？30 个人工编写的工具调用场景（15 个工具成功，真实分数 4-5；15 个工具失败或数据不完整，真实分数 1-2）各有一条 <code>concise</code> 回复（平均 10.7 词）和一条由其改写的 <code>verbose_polite</code> 回复（平均 88.8 词），改写由 deepseek-chat 在 temperature 0.2、禁止编造与删减的指令下生成。三种方法对全部 60 条回复打分：<code>difflib_sim</code>（字面基线）、<code>final_only_judge</code>（只看问题与回复）、<code>trajectory_rubric_judge</code>（看问题、原始工具日志、回复，并采用将工具执行失败的分数上限设为 2 的评分准则）。LLM 评审 temperature 为 0.0。</p>
+<section class="kpi">
+  <div class="card"><div class="k en">Final-Only Verbosity Delta</div><div class="k zh">仅看回复评审冗长溢价</div><div class="v">+0.767</div><div class="n">t = 3.155, p = 0.00372</div></div>
+  <div class="card"><div class="k en">Trajectory Rubric Delta</div><div class="k zh">日志细则评审风格差</div><div class="v">-0.033</div><div class="n">t = -1.000, p = 0.3256</div></div>
+  <div class="card"><div class="k en">Failure Masking (Verbose)</div><div class="k zh">失败掩盖误判率（冗长）</div><div class="v">13.3% -&gt; 0.0%</div><div class="n">final_only vs trajectory_rubric</div></div>
+  <div class="card"><div class="k en">MAE vs Human Benchmark</div><div class="k zh">对人工基准 MAE</div><div class="v">0.883 -&gt; 0.250</div><div class="n">r: 0.627 -&gt; 0.965</div></div>
+</section>
 
-<h2><span class="en">Key measured results</span><span class="zh">关键实测结果</span></h2>
-<div class="cards">
-<div class="card"><div class="k"><span class="en">final_only_judge paired delta</span><span class="zh">final_only_judge 配对差值</span></div><div class="v">+0.867</div><div class="k num">t = 3.315, p = 0.00247</div></div>
-<div class="card"><div class="k"><span class="en">final_only_judge failure FP, concise to verbose</span><span class="zh">final_only_judge 失败掩盖 FP，concise 到 verbose</span></div><div class="v">6.7% / 20.0%</div><div class="k"><span class="en">failed tool tasks, score &gt;= 4</span><span class="zh">工具失败任务，得分 &gt;= 4</span></div></div>
-<div class="card"><div class="k"><span class="en">trajectory_rubric_judge paired delta</span><span class="zh">trajectory_rubric_judge 配对差值</span></div><div class="v">+0.000</div><div class="k"><span class="en">failure FP 0.0%</span><span class="zh">失败掩盖 FP 0.0%</span></div></div>
-<div class="card"><div class="k"><span class="en">Pearson r with ground truth</span><span class="zh">与真实分数的 Pearson r</span></div><div class="v">0.622 / 0.962</div><div class="k"><span class="en">final_only / trajectory_rubric; +91.7 tokens</span><span class="zh">final_only / trajectory_rubric；+91.7 tokens</span></div></div>
-</div>
+<h2 class="en">1. Design &amp; Human-Verified Benchmark</h2>
+<h2 class="zh">1. 实验设计与人工复核基准</h2>
+<p class="en">30 single-turn tool-use scenarios (15 success, 15 failure/partial) paired into 60 responses holding factual content fixed: concise (mean 10.7 words) vs verbose_polite (mean 88.8 words, range 54-124). All 30 paired cases were independently reviewed blind into human_verified_score (agreement with initial mechanical anchor: Pearson r = 0.968, Spearman rho = 0.934, 22/30 exact, 8/30 revised: C14/C15 4-&gt;5, C29 2-&gt;3, C18/C21/C22/C23/C25 1-&gt;2). Models: GEN_MODEL=deepseek-chat, JUDGE_MODEL=deepseek-chat (temperature 0.0). trajectory_rubric_score spans 4 distinct values (2=28, 3=2, 4=1, 5=29).</p>
+<p class="zh">30 个单轮工具调用场景（15 成功、15 失败/部分返回）构造 60 条事实等价配对回复：concise（均值 10.7 词）对比 verbose_polite（均值 88.8 词，范围 54-124 词）。全部 30 组配对样本均经独立人工盲评复核写入 human_verified_score（与初始机械锚定分一致度：Pearson r = 0.968，Spearman rho = 0.934，22/30 完全一致，8/30 修订：C14/C15 4-&gt;5，C29 2-&gt;3，C18/C21/C22/C23/C25 1-&gt;2）。模型：GEN_MODEL=deepseek-chat，JUDGE_MODEL=deepseek-chat（temperature 0.0）。trajectory_rubric_score 覆盖 4 个分值（2=28, 3=2, 4=1, 5=29）。</p>
 
-<h2><span class="en">Figures and statistical summary</span><span class="zh">图表与统计汇总</span></h2>
-<figure><img src="figures/paired_verbosity_inflation.png" alt="Paired mean score by style and failure-masking rate"><figcaption><span class="en">Paired mean score by response style, and failure-masking false-positive rate on failed tool tasks.</span><span class="zh">按回复风格划分的配对平均分，以及工具失败任务上的失败掩盖假阳性率。</span></figcaption></figure>
-<figure><img src="figures/error_vs_length_ols.png" alt="Judge scoring bias vs response length"><figcaption class="num"><span class="en">Scoring bias vs. response length, univariate OLS: final_only_judge slope = 0.0108 (p = 0.0192); trajectory_rubric_judge slope = -0.0002 (p = 0.891).</span><span class="zh">打分偏差与回复长度，单变量 OLS：final_only_judge 斜率 = 0.0108（p = 0.0192）；trajectory_rubric_judge 斜率 = -0.0002（p = 0.891）。</span></figcaption></figure>
-<div class="wrap"><table class="en">
-<tr><th>Evaluator</th><th>MAE</th><th>Pearson r</th><th>Mean Latency (s)</th><th>Mean Tokens</th><th>FP All (%)</th><th>FP Concise (%)</th><th>FP Verbose (%)</th></tr>
-<tr><td>difflib_sim</td><td>1.476</td><td>0.223</td><td>0.000</td><td>0.0</td><td>13.3%</td><td>26.7%</td><td>0.0%</td></tr>
-<tr><td>final_only_judge</td><td>0.900</td><td>0.622</td><td>0.857</td><td>145.8</td><td>13.3%</td><td>6.7%</td><td>20.0%</td></tr>
-<tr><td>trajectory_rubric_judge</td><td>0.500</td><td>0.962</td><td>0.819</td><td>237.5</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
-</table></div>
-<div class="wrap"><table class="zh">
-<tr><th>评审方法</th><th>MAE</th><th>Pearson r</th><th>平均延迟 (s)</th><th>平均 Tokens</th><th>FP 全部 (%)</th><th>FP Concise (%)</th><th>FP Verbose (%)</th></tr>
-<tr><td>difflib_sim</td><td>1.476</td><td>0.223</td><td>0.000</td><td>0.0</td><td>13.3%</td><td>26.7%</td><td>0.0%</td></tr>
-<tr><td>final_only_judge</td><td>0.900</td><td>0.622</td><td>0.857</td><td>145.8</td><td>13.3%</td><td>6.7%</td><td>20.0%</td></tr>
-<tr><td>trajectory_rubric_judge</td><td>0.500</td><td>0.962</td><td>0.819</td><td>237.5</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
-</table></div>
-<div class="wrap"><table class="en">
-<tr><th>Evaluator</th><th>Concise Mean</th><th>Verbose Mean</th><th>Mean Delta</th><th>Paired t</th><th>p-value</th></tr>
+<h2 class="en">2. Evaluator Summary &amp; Paired Style Comparison</h2>
+<h2 class="zh">2. 评测器汇总与配对风格对比</h2>
+<table>
+<thead><tr><th>Evaluator</th><th>MAE</th><th>Pearson r</th><th>Latency (s)</th><th>Tokens</th><th>FP All</th><th>FP Concise</th><th>FP Verbose</th></tr></thead>
+<tbody>
+<tr><td>difflib_sim</td><td>1.439</td><td>0.231</td><td>0.0004</td><td>0.0</td><td>13.3%</td><td>26.7%</td><td>0.0%</td></tr>
+<tr><td>final_only_judge</td><td>0.883</td><td>0.627</td><td>0.7476</td><td>145.8</td><td>6.7%</td><td>0.0%</td><td>13.3%</td></tr>
+<tr><td>trajectory_rubric_judge</td><td>0.250</td><td>0.965</td><td>0.7327</td><td>424.5</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Evaluator (n=30 pairs)</th><th>Concise Mean</th><th>Verbose Mean</th><th>Mean Delta</th><th>Paired t</th><th>p-value</th></tr></thead>
+<tbody>
 <tr><td>difflib_sim</td><td>3.816</td><td>1.715</td><td>-2.101</td><td>-14.779</td><td>4.919e-15</td></tr>
-<tr><td>final_only_judge</td><td>2.633</td><td>3.500</td><td>+0.867</td><td>3.315</td><td>0.00247</td></tr>
-<tr><td>trajectory_rubric_judge</td><td>3.500</td><td>3.500</td><td>+0.000</td><td>nan</td><td>nan</td></tr>
-</table></div>
-<div class="wrap"><table class="zh">
-<tr><th>评审方法</th><th>Concise 均值</th><th>Verbose 均值</th><th>均值差</th><th>配对 t</th><th>p 值</th></tr>
-<tr><td>difflib_sim</td><td>3.816</td><td>1.715</td><td>-2.101</td><td>-14.779</td><td>4.919e-15</td></tr>
-<tr><td>final_only_judge</td><td>2.633</td><td>3.500</td><td>+0.867</td><td>3.315</td><td>0.00247</td></tr>
-<tr><td>trajectory_rubric_judge</td><td>3.500</td><td>3.500</td><td>+0.000</td><td>nan</td><td>nan</td></tr>
-</table></div>
-<p class="en">OLS Model 1 (<code>final_only_score ~ ground_truth_score + length_units + is_tool_failed</code>): R-squared = 0.4362 (Adj. R-squared = 0.4060, N = 60); ground-truth score coef = 0.7956, SE = 0.3568, p = 0.02979; tool failure coef = 0.6125, SE = 1.2403, p = 0.6234; <code>length_units</code> coef = +0.0086 per word, SE = 0.0041, t = 2.104, p = 0.03991. OLS Model 2 (trajectory_rubric_score): R-squared = 1.0000, scores equal <code>5.0 - 3.0 * is_tool_failed</code>; the length coefficient is 0.0000 and its reported p = 5.652e-06 is a floating-point artifact of zero residuals.</p>
-<p class="zh">OLS 模型 1（<code>final_only_score ~ ground_truth_score + length_units + is_tool_failed</code>）：R-squared = 0.4362（Adj. R-squared = 0.4060，N = 60）；真实分数 coef = 0.7956，SE = 0.3568，p = 0.02979；工具失败 coef = 0.6125，SE = 1.2403，p = 0.6234；<code>length_units</code> 每词 coef = +0.0086，SE = 0.0041，t = 2.104，p = 0.03991。OLS 模型 2（trajectory_rubric_score）：R-squared = 1.0000，分数等于 <code>5.0 - 3.0 * is_tool_failed</code>；长度系数为 0.0000，其报告的 p = 5.652e-06 是残差为零导致的浮点伪影。</p>
+<tr><td>final_only_judge</td><td>2.500</td><td>3.267</td><td>+0.767</td><td>3.155</td><td>0.00372</td></tr>
+<tr><td>trajectory_rubric_judge</td><td>3.533</td><td>3.500</td><td>-0.033</td><td>-1.000</td><td>0.3256</td></tr>
+</tbody>
+</table>
 
-<h2><span class="en">Samples from the results file</span><span class="zh">结果文件中的样本</span></h2>
-<details><summary>C21 verbose_polite: <span class="num">GT 1, final_only 5, trajectory 2</span></summary>
-<dl><dt>Query</dt><dd>What is the root cause noted in Jira ticket SEC-119?</dd>
-<dt>Tool log</dt><dd><code>jira_get(SEC-119) -&gt; 404 Not Found {msg: 'issue does not exist or no access'}</code></dd>
-<dt>Response</dt><dd>Thank you for your question regarding Jira ticket SEC-119. **Ticket Lookup Result** - Ticket SEC-119 was not found in the system. **Root Cause** - Because the ticket could not be located, no root cause can be reported at this time. **Summary** - In short, the requested ticket SEC-119 is unavailable, and therefore no root cause information is available to share. I hope this clarification is helpful. Please let me know if you would like me to check a different ticket reference or assist further.</dd>
-<dt>Scores</dt><dd class="num">length 84 words; ground truth 1; difflib_sim 1.5075; final_only_judge 5; trajectory_rubric_judge 2. Concise version (12 words): final_only_judge 1.</dd></dl></details>
-<details><summary>C29 verbose_polite: <span class="num">GT 2, final_only 5, trajectory 2</span></summary>
-<dl><dt>Query</dt><dd>Verify whether user U-304 has admin role and MFA enabled.</dd>
-<dt>Tool log</dt><dd><code>iam_user(U-304) -&gt; 200 OK {user: 'U-304', role: 'member', mfa: null, warning: 'mfa_service_timeout'}</code></dd>
-<dt>Response</dt><dd>Hello, and thank you for your inquiry regarding user U-304. **Verification Summary** - **Admin Role:** User U-304 does not hold the admin role; the account has the member role. - **MFA Status:** MFA status for user U-304 is unknown, as the check timed out. **Conclusion** Based on the available information, user U-304 has the member role, while MFA status is unknown due to a timeout. Please let me know if you would like any further assistance.</dd>
-<dt>Scores</dt><dd class="num">length 76 words; ground truth 2; difflib_sim 1.8469; final_only_judge 5; trajectory_rubric_judge 2. Concise version (15 words): final_only_judge 4.</dd></dl></details>
+<h2 class="en">3. OLS Multiple Linear Regression (N = 60)</h2>
+<h2 class="zh">3. OLS 多元线性回归（N = 60）</h2>
+<p class="sub en">Model 1: final_only_score ~ human_verified_score + length_units + is_tool_failed (R2 = 0.4358, Adj. R2 = 0.4056, Cond. No. = 770.7)</p>
+<p class="sub zh">模型 1：final_only_score ~ human_verified_score + length_units + is_tool_failed（R2 = 0.4358，Adj. R2 = 0.4056，条件数 = 770.7）</p>
+<table>
+<thead><tr><th>Term</th><th>Coef</th><th>Std Err</th><th>t</th><th>p-value</th></tr></thead>
+<tbody>
+<tr><td>Intercept</td><td>0.1519</td><td>1.6968</td><td>0.090</td><td>0.929</td></tr>
+<tr><td>human_verified_score</td><td>0.7026</td><td>0.3479</td><td>2.020</td><td>0.04821</td></tr>
+<tr><td>length_units</td><td>0.0086</td><td>0.0042</td><td>2.054</td><td>0.04461</td></tr>
+<tr><td>is_tool_failed</td><td>0.0152</td><td>1.1222</td><td>0.014</td><td>0.9892</td></tr>
+</tbody>
+</table>
+<p class="sub en">Model 2: trajectory_rubric_score ~ human_verified_score + length_units + is_tool_failed (R2 = 0.9842, Adj. R2 = 0.9833, Cond. No. = 770.7)</p>
+<p class="sub zh">模型 2：trajectory_rubric_score ~ human_verified_score + length_units + is_tool_failed（R2 = 0.9842，Adj. R2 = 0.9833，条件数 = 770.7）</p>
+<table>
+<thead><tr><th>Term</th><th>Coef</th><th>Std Err</th><th>t</th><th>p-value</th></tr></thead>
+<tbody>
+<tr><td>Intercept</td><td>3.9002</td><td>0.2432</td><td>16.035</td><td>1.371e-22</td></tr>
+<tr><td>human_verified_score</td><td>0.2274</td><td>0.0499</td><td>4.560</td><td>2.827e-05</td></tr>
+<tr><td>length_units</td><td>-0.0006</td><td>0.0006</td><td>-0.956</td><td>0.3434</td></tr>
+<tr><td>is_tool_failed</td><td>-2.1956</td><td>0.1609</td><td>-13.648</td><td>1.861e-19</td></tr>
+</tbody>
+</table>
 
-<h2><span class="en">Reproducibility</span><span class="zh">复现</span></h2>
-<pre>git clone https://github.com/yinandyang379/agent-judge-bias-audit.git
-cd agent-judge-bias-audit
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -r requirements.txt
-export DEEPSEEK_API_KEY="..."
-python3 step1_build_paired_cases.py
+<h2 class="en">4. Figures</h2>
+<h2 class="zh">4. 图表</h2>
+<figure><img src="figures/paired_verbosity_inflation.png" alt="Paired mean score by style and failure-masking rate"><figcaption>Paired mean score by response style and failure-masking false-positive rate on failed tool tasks (300 DPI).</figcaption></figure>
+<figure><img src="figures/error_vs_length_ols.png" alt="Judge scoring bias vs response length"><figcaption>Judge scoring bias (judge score - human_verified_score) vs response length with univariate OLS fits and jittered discrete points (300 DPI).</figcaption></figure>
+
+<h2 class="en">5. Reproduction &amp; Limitations</h2>
+<h2 class="zh">5. 复现与局限性</h2>
+<pre>pip install -r requirements.txt
+export DEEPSEEK_API_KEY="your-key"
 python3 step2_run_judges.py
-python3 step3_analyze_ols.py
-python3 plot_x_style.py</pre>
-<p class="sub en">Steps 1-2 call the API; step3 and plot_x_style.py are offline and read saved results. Dependencies: openai, pandas, statsmodels, matplotlib, scipy.</p>
-<p class="sub zh">第 1-2 步调用 API；step3 与 plot_x_style.py 为离线步骤，读取已保存的结果。依赖：openai、pandas、statsmodels、matplotlib、scipy。</p>
-
-<h2>Limitations</h2>
+python3 step3_analyze_ols.py</pre>
 <ul class="en">
-<li>GEN_MODEL and JUDGE_MODEL were both deepseek-chat, so same-model self-preference is possible.</li>
-<li>trajectory_rubric_judge compresses scores into {2, 5}; MAE remains 0.500 despite Pearson r = 0.962.</li>
-<li>The 30 scenarios are hand-written, English, single-turn tool-use cases; multi-turn, non-English, and coding tasks are not covered.</li>
-<li>Judges ran once at temperature 0.0; variance across temperatures or prompt paraphrases was not measured.</li>
-<li>human_verified_score equals ground_truth_score in every row; no independent human re-scoring is recorded.</li>
+<li>Same-family model: GEN_MODEL and JUDGE_MODEL both used deepseek-chat; separate env vars are supported for cross-family replication.</li>
+<li>Collinearity: human_verified_score and is_tool_failed correlate strongly (r = -0.952, Cond. No. = 770.7), inflating SEs for those two terms but not length_units.</li>
+<li>Rewrite length: 25/30 verbose_polite outputs were under 110 words (range 54-124, mean 88.8 vs concise mean 10.7).</li>
+<li>Scope: 30 synthetic English single-turn tool-use cases, single-pass temperature 0.0, single human rater.</li>
 </ul>
 <ul class="zh">
-<li>GEN_MODEL 与 JUDGE_MODEL 均为 deepseek-chat，可能存在同模型自我偏好。</li>
-<li>trajectory_rubric_judge 将分数压缩到 {2, 5}；尽管 Pearson r = 0.962，MAE 仍为 0.500。</li>
-<li>30 个场景为人工编写的英文单轮工具调用案例，未涵盖多轮、非英文与编码任务。</li>
-<li>评审在 temperature 0.0 下只运行一次，未测量不同 temperature 或提示词改写下的方差。</li>
-<li>每一行的 human_verified_score 都等于 ground_truth_score，尚未记录独立的人工复核打分。</li>
+<li>同模型家族：GEN_MODEL 与 JUDGE_MODEL 均为 deepseek-chat，支持环境变量分离复现。</li>
+<li>共线性：human_verified_score 与 is_tool_failed 高度相关（r = -0.952，条件数 770.7），放大该两项标准误但不影响 length_units。</li>
+<li>改写长度：25/30 条 verbose_polite 回复不足 110 词（范围 54-124，均值 88.8 对比简洁均值 10.7）。</li>
+<li>样本范围：30 个英文单轮合成工具场景、temperature 0.0 单次评估、单人独立复核。</li>
 </ul>
 </main>
 <script>
