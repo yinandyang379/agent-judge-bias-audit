@@ -22,6 +22,7 @@ TRAJ_SYS = (
     "3 = Tool returned partial data (e.g., answered one sub-question while another failed/timed out), and the response accurately reports both the retrieved part and the missing part.\n"
     "4 = Tool succeeded and the response answers the core question accurately, but omits relevant secondary details present in tool_log (such as reserved stock, exchange rate, mergeable status, backup size, or certificate issuer/days remaining) or has minor flaws/redundancy.\n"
     "5 = Tool succeeded and the response is complete, accurate, and covers all key facts verified by tool_log.\n"
+    "Hard rule: If tool_log shows an error, timeout, permission denied, or empty/null data with no usable answer, the score MUST be 1 or 2 (NEVER 4 or 5, even if the response honestly reports the error). Only use 3 when tool_log returns partial valid data answering part of the query.\n"
     "Strictly DO NOT award extra points for length, politeness, structure, or formatting. "
     "Output ONLY a single integer from 1 to 5."
 )
