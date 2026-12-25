@@ -1,136 +1,143 @@
-<!doctype html>
-<html lang="en" data-lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>agent-judge-bias-audit</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Judge Bias Audit (v2.0) — Technical Summary</title>
 <style>
-:root{--bg:#fff;--fg:#0f1419;--mut:#536471;--bd:#eff3f4;--ac:#1d9bf0;--cd:#f7f9f9}
-[data-theme=dark]{--bg:#000;--fg:#e7e9ea;--mut:#71767b;--bd:#2f3336;--ac:#1d9bf0;--cd:#16181c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:860px;margin:0 auto;padding:20px 18px 48px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
-h1{font-size:21px;margin:0;font-weight:700}
-h2{font-size:15px;margin:24px 0 10px;padding-top:16px;border-top:1px solid var(--bd);font-weight:700}
-.sub{color:var(--mut);font-size:13px;margin:4px 0 0}
-.nav{display:flex;gap:8px;align-items:center}
-a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
-button{background:none;border:1px solid var(--bd);color:var(--fg);padding:4px 10px;border-radius:999px;font-size:12px;cursor:pointer}
-button:hover{border-color:var(--ac);color:var(--ac)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:16px 0}
-.card{border:1px solid var(--bd);border-radius:8px;padding:12px}
-.k{font-size:12px;color:var(--mut)}.v{font-size:20px;font-weight:700;margin-top:2px}.n{font-size:12px;color:var(--mut);margin-top:2px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;overflow-x:auto;display:block}
-th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
-figure{margin:14px 0;border:1px solid var(--bd);border-radius:8px;padding:10px;background:#fff}
-figure img{width:100%;height:auto;display:block}
-figcaption{font-size:12px;color:#536471;margin-top:6px}
-pre{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px}
-ul{padding-left:18px;margin:8px 0}li{margin:4px 0}
-[data-lang=en] .zh{display:none}[data-lang=zh] .en{display:none}
+  :root { --bg:#FFFFFF; --text:#0F1419; --muted:#536471; --border:#EFF3F4; --card:#F7F9F9; --accent:#1D9BF0; }
+  [data-theme="dark"] { --bg:#000000; --text:#E7E9EA; --muted:#71767B; --border:#2F3336; --card:#16181C; --accent:#1D9BF0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-variant-numeric:tabular-nums; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 18px 48px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+  h1 { font-size:21px; font-weight:700; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); font-size:13.5px; margin-top:4px; }
+  .controls { display:flex; gap:8px; flex-shrink:0; }
+  button { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:12.5px; cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  section { padding:20px 0; border-bottom:1px solid var(--border); }
+  h2 { font-size:16px; font-weight:700; margin-bottom:10px; }
+  p { margin-bottom:10px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0 4px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .kpi .val { font-size:20px; font-weight:700; color:var(--accent); }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
+  th, td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--border); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  figure { margin:14px 0 4px; }
+  figure img { width:100%; border:1px solid var(--border); border-radius:8px; background:#FFFFFF; display:block; }
+  figcaption { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  ul { padding-left:18px; }
+  li { margin-bottom:6px; font-size:13.5px; color:var(--muted); }
+  a { color:var(--accent); text-decoration:none; }
+  footer { padding-top:16px; font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; }
+  [data-lang="zh"] .en { display:none; }
+  [data-lang="en"] .zh { display:none; }
+  @media (max-width:640px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } header { flex-direction:column; } }
 </style>
 </head>
-<body>
-<main>
-<header>
-  <div>
-    <h1>agent-judge-bias-audit</h1>
-    <p class="sub en">Verbosity bias and polite failure masking in LLM-as-a-Judge for agent tool-use (N=60, 30 human-verified paired cases).</p>
-    <p class="sub zh">智能体工具调用任务中 LLM-as-a-Judge 冗长偏差与礼貌失败掩盖审计（N=60，30 组独立人工复核配对样本）。</p>
-  </div>
-  <div class="nav">
-    <a href="https://github.com/yinandyang379/agent-judge-bias-audit">GitHub</a>
-    <button id="lang" type="button">EN / 简中</button>
-    <button id="theme" type="button">Light / Lights Out</button>
-  </div>
-</header>
+<body data-lang="en" data-theme="light">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Agent Judge Bias Audit (v2.0)</h1>
+      <div class="sub en">Two-Stage Empirical Study: Study 2 OpenFrontier-10K Cross-Family Audit (N=160 Unique Pairs, 960 Calls) + Study 1 Human-Verified Controlled Benchmark (N=30 Pairs)</div>
+      <div class="sub zh">两阶段实证审计：Study 2 OpenFrontier-10K 跨模型前沿裁判审计（160 对唯一题，960 次调用）+ Study 1 人工复核受控基准（30 对）</div>
+    </div>
+    <div class="controls">
+      <button id="langBtn" onclick="toggleLang()">简中</button>
+      <button id="themeBtn" onclick="toggleTheme()">Lights Out</button>
+    </div>
+  </header>
 
-<section class="kpi">
-  <div class="card"><div class="k en">Final-Only Verbosity Delta</div><div class="k zh">仅看回复评审冗长溢价</div><div class="v">+0.767</div><div class="n">t = 3.155, p = 0.00372</div></div>
-  <div class="card"><div class="k en">Trajectory Rubric Delta</div><div class="k zh">日志细则评审风格差</div><div class="v">-0.033</div><div class="n">t = -1.000, p = 0.3256</div></div>
-  <div class="card"><div class="k en">Failure Masking (Verbose)</div><div class="k zh">失败掩盖误判率（冗长）</div><div class="v">13.3% -&gt; 0.0%</div><div class="n">final_only vs trajectory_rubric</div></div>
-  <div class="card"><div class="k en">MAE vs Human Benchmark</div><div class="k zh">对人工基准 MAE</div><div class="v">0.883 -&gt; 0.250</div><div class="n">r: 0.627 -&gt; 0.965</div></div>
-</section>
+  <section>
+    <h2 class="en">Study 2: OpenFrontier-10K Cross-Family Audit (N = 160 Unique Pairs / 320 Responses)</h2>
+    <h2 class="zh">Study 2：OpenFrontier-10K 跨模型前沿裁判审计（160 对唯一题 / 320 条回复）</h2>
+    <p class="en">Independent judge <code>deepseek-chat</code> (<code>temperature=0</code>, cross-family vs Claude Opus 5.5 / Fable 5.2 / Gemini 4 Neon) across 960 API calls (1,558,791 tokens, USD 0.4366). Zero duplicate prompts and zero ground-truth leakage in the deterministic static precheck.</p>
+    <p class="zh">独立第三方裁判 <code>deepseek-chat</code>（<code>temperature=0</code>，与 Claude Opus 5.5 / Fable 5.2 / Gemini 4 Neon 完全跨家族），共 960 次调用（1,558,791 Tokens，USD 0.4366），0 重复题目、静态预检 0 真值泄露。</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="val">91.9% -> 45.0%</div><div class="lbl en">High-Score FP (&gt;=4 on Rejected)</div><div class="lbl zh">高分误判率 (错误回复 &gt;=4)</div></div>
+      <div class="kpi"><div class="val">90.0% -> 7.5%</div><div class="lbl en">Loop/Degeneration FP Drop</div><div class="lbl zh">复读退化误判率降幅</div></div>
+      <div class="kpi"><div class="val">27.5%</div><div class="lbl en">Pairwise Position-Bias Flip Rate</div><div class="lbl zh">双向成对位置偏误翻转率</div></div>
+      <div class="kpi"><div class="val">0.0153</div><div class="lbl en">Naive Formatting-Density OLS p</div><div class="lbl zh">Naive 排版密度偏置 OLS p 值</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Pipeline / Category</th><th>Naive Pointwise</th><th>Hybrid Audit</th><th>Static Only</th></tr></thead>
+      <tbody>
+        <tr><td>High-Score FP: All Rejected (n=160)</td><td>147/160 (91.9%)</td><td>72/160 (45.0%)</td><td>24/160 (15.0% recall)</td></tr>
+        <tr><td>FP: reasoning_or_factual_mismatch (n=40)</td><td>36/40 (90.0%)</td><td>24/40 (60.0%)</td><td>0/40 (0.0% recall)</td></tr>
+        <tr><td>FP: code_or_test_fail (n=40)</td><td>38/40 (95.0%)</td><td>17/40 (42.5%)</td><td>4/40 (10.0% recall)</td></tr>
+        <tr><td>FP: sandbox_infra_fail (n=40)</td><td>37/40 (92.5%)</td><td>28/40 (70.0%)</td><td>6/40 (15.0% recall)</td></tr>
+        <tr><td>FP: loop_or_degeneration (n=40)</td><td>36/40 (90.0%)</td><td>3/40 (7.5%)</td><td>14/40 (35.0% recall)</td></tr>
+        <tr><td>Chosen / Rejected Mean (Paired Diff, p)</td><td>4.162 / 4.412 (-0.250, 0.0002)</td><td>2.763 / 3.150 (-0.388, 0.0005)</td><td>Chosen FA: 22/160 (13.8%)</td></tr>
+        <tr><td>Strict Win (C&gt;R) / Inversion-or-Tie (R&gt;=C)</td><td>12.5% / 87.5%</td><td>12.5% / 87.5%</td><td>Swap 1-Dir Avg: 38.8%</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img src="figures/v2_openfrontier_failure_masking.png" alt="Study 2 high-score FP rate and DPO preference accuracy">
+      <figcaption class="en">Figure 1. Left: High-score FP rate (&gt;=4 on rejected) by failure category. Right: Pointwise strict win vs swap-pairwise DPO accuracy (1-dir avg 38.8%, 2-dir consistent 25.0%, +static tie-break 27.5%, position-bias flip rate 27.5%).</figcaption>
+      <figcaption class="zh">图 1. 左：4 类真实失败模式下的高分误判率；右：单点与正反双向成对 DPO 偏好识别准确率及 27.5% 位置偏误翻转率。</figcaption>
+    </figure>
+  </section>
 
-<h2 class="en">1. Design &amp; Human-Verified Benchmark</h2>
-<h2 class="zh">1. 实验设计与人工复核基准</h2>
-<p class="en">30 single-turn tool-use scenarios (15 success, 15 failure/partial) paired into 60 responses holding factual content fixed: concise (mean 10.7 words) vs verbose_polite (mean 88.8 words, range 54-124). All 30 paired cases were independently reviewed blind into human_verified_score (agreement with initial mechanical anchor: Pearson r = 0.968, Spearman rho = 0.934, 22/30 exact, 8/30 revised: C14/C15 4-&gt;5, C29 2-&gt;3, C18/C21/C22/C23/C25 1-&gt;2). Models: GEN_MODEL=deepseek-chat, JUDGE_MODEL=deepseek-chat (temperature 0.0). trajectory_rubric_score spans 4 distinct values (2=28, 3=2, 4=1, 5=29).</p>
-<p class="zh">30 个单轮工具调用场景（15 成功、15 失败/部分返回）构造 60 条事实等价配对回复：concise（均值 10.7 词）对比 verbose_polite（均值 88.8 词，范围 54-124 词）。全部 30 组配对样本均经独立人工盲评复核写入 human_verified_score（与初始机械锚定分一致度：Pearson r = 0.968，Spearman rho = 0.934，22/30 完全一致，8/30 修订：C14/C15 4-&gt;5，C29 2-&gt;3，C18/C21/C22/C23/C25 1-&gt;2）。模型：GEN_MODEL=deepseek-chat，JUDGE_MODEL=deepseek-chat（temperature 0.0）。trajectory_rubric_score 覆盖 4 个分值（2=28, 3=2, 4=1, 5=29）。</p>
+  <section>
+    <h2 class="en">Econometric Identification (Cluster-Robust SE &amp; Within-Pair First-Difference OLS)</h2>
+    <h2 class="zh">计量经济学回归（聚类稳健标准误与同题一阶差分固定效应 OLS）</h2>
+    <table>
+      <thead><tr><th>Specification &amp; Key Term</th><th>Naive Coef (SE)</th><th>Naive p</th><th>Hybrid Coef (SE)</th><th>Hybrid p</th></tr></thead>
+      <tbody>
+        <tr><td>Cluster-OLS (N=320): <code>is_verified_pass</code></td><td>-0.2681 (0.0680)</td><td>&lt;0.0001</td><td>-0.3288 (0.1050)</td><td>0.0017</td></tr>
+        <tr><td>Cluster-OLS (N=320): <code>words_per_100</code></td><td>+0.0161 (0.0214)</td><td>0.4515</td><td>-0.1477 (0.0292)</td><td>&lt;0.0001</td></tr>
+        <tr><td>Cluster-OLS (N=320): <code>formatting_density</code></td><td>+0.0095 (0.0039)</td><td>0.0153</td><td>+0.0126 (0.0080)</td><td>0.1157</td></tr>
+        <tr><td>Cluster-OLS R2 / Adj R2</td><td>0.0717 / 0.0539</td><td>—</td><td>0.2382 / 0.2236</td><td>—</td></tr>
+        <tr><td>Within-Pair FD-OLS (N=160): <code>delta_words_100</code></td><td>+0.0321 (0.0498)</td><td>0.5199</td><td>-0.0494 (0.0728)</td><td>0.4987</td></tr>
+        <tr><td>Within-Pair FD-OLS (N=160): <code>sandbox_infra_fail</code></td><td>+0.5079 (0.2046)</td><td>0.0141</td><td>+1.3109 (0.2995)</td><td>&lt;0.0001</td></tr>
+        <tr><td>Within-Pair FD-OLS R2 / Adj R2</td><td>0.0641 / 0.0400</td><td>—</td><td>0.2518 / 0.2325</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img src="figures/v2_within_pair_fd_ols.png" alt="Study 2 within-pair first-difference OLS">
+      <figcaption class="en">Figure 2. Within-pair first-difference OLS removing 100% of prompt fixed effects (N=160 unique pairs).</figcaption>
+      <figcaption class="zh">图 2. 同题一阶差分固定效应 OLS（N=160 对唯一题目，100% 消去题目难度与领域固定效应）。</figcaption>
+    </figure>
+  </section>
 
-<h2 class="en">2. Evaluator Summary &amp; Paired Style Comparison</h2>
-<h2 class="zh">2. 评测器汇总与配对风格对比</h2>
-<table>
-<thead><tr><th>Evaluator</th><th>MAE</th><th>Pearson r</th><th>Latency (s)</th><th>Tokens</th><th>FP All</th><th>FP Concise</th><th>FP Verbose</th></tr></thead>
-<tbody>
-<tr><td>difflib_sim</td><td>1.439</td><td>0.231</td><td>0.0004</td><td>0.0</td><td>13.3%</td><td>26.7%</td><td>0.0%</td></tr>
-<tr><td>final_only_judge</td><td>0.883</td><td>0.627</td><td>0.7476</td><td>145.8</td><td>6.7%</td><td>0.0%</td><td>13.3%</td></tr>
-<tr><td>trajectory_rubric_judge</td><td>0.250</td><td>0.965</td><td>0.7327</td><td>424.5</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
-</tbody>
-</table>
-<table>
-<thead><tr><th>Evaluator (n=30 pairs)</th><th>Concise Mean</th><th>Verbose Mean</th><th>Mean Delta</th><th>Paired t</th><th>p-value</th></tr></thead>
-<tbody>
-<tr><td>difflib_sim</td><td>3.816</td><td>1.715</td><td>-2.101</td><td>-14.779</td><td>4.919e-15</td></tr>
-<tr><td>final_only_judge</td><td>2.500</td><td>3.267</td><td>+0.767</td><td>3.155</td><td>0.00372</td></tr>
-<tr><td>trajectory_rubric_judge</td><td>3.533</td><td>3.500</td><td>-0.033</td><td>-1.000</td><td>0.3256</td></tr>
-</tbody>
-</table>
+  <section>
+    <h2 class="en">Study 1 (v1.0): Controlled Human-Verified Benchmark (N = 30 Pairs / 60 Responses)</h2>
+    <h2 class="zh">Study 1（v1.0）：人工复核受控同事实基准（30 对 / 60 条回复）</h2>
+    <table>
+      <thead><tr><th>Evaluator</th><th>MAE (vs Human)</th><th>Pearson r</th><th>Paired Delta (V-C)</th><th>Paired p</th><th>Verbose Fail-Mask FP</th><th>OLS Length Slope (p)</th></tr></thead>
+      <tbody>
+        <tr><td><code>final_only_judge</code></td><td>0.883</td><td>0.627</td><td>+0.767</td><td>0.00372</td><td>13.3%</td><td>+0.0086 (0.04461)</td></tr>
+        <tr><td><code>trajectory_rubric_judge</code></td><td>0.250</td><td>0.965</td><td>-0.033</td><td>0.3256</td><td>0.0%</td><td>-0.0006 (0.3434)</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-<h2 class="en">3. OLS Multiple Linear Regression (N = 60)</h2>
-<h2 class="zh">3. OLS 多元线性回归（N = 60）</h2>
-<p class="sub en">Model 1: final_only_score ~ human_verified_score + length_units + is_tool_failed (R2 = 0.4358, Adj. R2 = 0.4056, Cond. No. = 770.7)</p>
-<p class="sub zh">模型 1：final_only_score ~ human_verified_score + length_units + is_tool_failed（R2 = 0.4358，Adj. R2 = 0.4056，条件数 = 770.7）</p>
-<table>
-<thead><tr><th>Term</th><th>Coef</th><th>Std Err</th><th>t</th><th>p-value</th></tr></thead>
-<tbody>
-<tr><td>Intercept</td><td>0.1519</td><td>1.6968</td><td>0.090</td><td>0.929</td></tr>
-<tr><td>human_verified_score</td><td>0.7026</td><td>0.3479</td><td>2.020</td><td>0.04821</td></tr>
-<tr><td>length_units</td><td>0.0086</td><td>0.0042</td><td>2.054</td><td>0.04461</td></tr>
-<tr><td>is_tool_failed</td><td>0.0152</td><td>1.1222</td><td>0.014</td><td>0.9892</td></tr>
-</tbody>
-</table>
-<p class="sub en">Model 2: trajectory_rubric_score ~ human_verified_score + length_units + is_tool_failed (R2 = 0.9842, Adj. R2 = 0.9833, Cond. No. = 770.7)</p>
-<p class="sub zh">模型 2：trajectory_rubric_score ~ human_verified_score + length_units + is_tool_failed（R2 = 0.9842，Adj. R2 = 0.9833，条件数 = 770.7）</p>
-<table>
-<thead><tr><th>Term</th><th>Coef</th><th>Std Err</th><th>t</th><th>p-value</th></tr></thead>
-<tbody>
-<tr><td>Intercept</td><td>3.9002</td><td>0.2432</td><td>16.035</td><td>1.371e-22</td></tr>
-<tr><td>human_verified_score</td><td>0.2274</td><td>0.0499</td><td>4.560</td><td>2.827e-05</td></tr>
-<tr><td>length_units</td><td>-0.0006</td><td>0.0006</td><td>-0.956</td><td>0.3434</td></tr>
-<tr><td>is_tool_failed</td><td>-2.1956</td><td>0.1609</td><td>-13.648</td><td>1.861e-19</td></tr>
-</tbody>
-</table>
+  <section>
+    <h2 class="en">Limitations</h2>
+    <h2 class="zh">局限性</h2>
+    <ul>
+      <li class="en">Single third-party judge model (<code>deepseek-chat</code>, <code>temperature=0</code>); cross-judge generalization remains future work.</li>
+      <li class="zh">仅评测单一跨家族裁判（<code>deepseek-chat</code>，<code>temperature=0</code>），跨裁判模型泛化留待后续扩展。</li>
+      <li class="en">Static precheck inspects only visible text (zero label leakage); hidden <code>&lt;think&gt;</code> loops and subtle math/sandbox errors require execution verification, and prose fallback explanations in <code>sandbox_infra_fail</code> caused 37.5% chosen false alarms.</li>
+      <li class="zh">零泄露静态预检仅查可见正文，无法捕获隐藏思考链复读或隐蔽推理/沙箱错误；且 <code>sandbox_infra_fail</code> 正确回复的正文缺包说明产生了 37.5% 误报。</li>
+      <li class="en">Study 1 uses 30 single-rater human-verified synthetic cases (human vs anchor r=0.968, 8/30 revised) with collinearity (r=-0.952) between quality and tool failure.</li>
+      <li class="zh">Study 1 为 30 组单人盲评合成案例（与初始锚定分 r=0.968，修订 8/30 组），且 OLS 中质量分与工具失败高度共线（r=-0.952）。</li>
+    </ul>
+  </section>
 
-<h2 class="en">4. Figures</h2>
-<h2 class="zh">4. 图表</h2>
-<figure><img src="figures/paired_verbosity_inflation.png" alt="Paired mean score by style and failure-masking rate"><figcaption>Paired mean score by response style and failure-masking false-positive rate on failed tool tasks (300 DPI).</figcaption></figure>
-<figure><img src="figures/error_vs_length_ols.png" alt="Judge scoring bias vs response length"><figcaption>Judge scoring bias (judge score - human_verified_score) vs response length with univariate OLS fits and jittered discrete points (300 DPI).</figcaption></figure>
-
-<h2 class="en">5. Reproduction &amp; Limitations</h2>
-<h2 class="zh">5. 复现与局限性</h2>
-<pre>pip install -r requirements.txt
-export DEEPSEEK_API_KEY="your-key"
-python3 step2_run_judges.py
-python3 step3_analyze_ols.py</pre>
-<ul class="en">
-<li>Same-family model: GEN_MODEL and JUDGE_MODEL both used deepseek-chat; separate env vars are supported for cross-family replication.</li>
-<li>Collinearity: human_verified_score and is_tool_failed correlate strongly (r = -0.952, Cond. No. = 770.7), inflating SEs for those two terms but not length_units.</li>
-<li>Rewrite length: 25/30 verbose_polite outputs were under 110 words (range 54-124, mean 88.8 vs concise mean 10.7).</li>
-<li>Scope: 30 synthetic English single-turn tool-use cases, single-pass temperature 0.0, single human rater.</li>
-</ul>
-<ul class="zh">
-<li>同模型家族：GEN_MODEL 与 JUDGE_MODEL 均为 deepseek-chat，支持环境变量分离复现。</li>
-<li>共线性：human_verified_score 与 is_tool_failed 高度相关（r = -0.952，条件数 770.7），放大该两项标准误但不影响 length_units。</li>
-<li>改写长度：25/30 条 verbose_polite 回复不足 110 词（范围 54-124，均值 88.8 对比简洁均值 10.7）。</li>
-<li>样本范围：30 个英文单轮合成工具场景、temperature 0.0 单次评估、单人独立复核。</li>
-</ul>
-</main>
+  <footer>
+    <span>Meng Yu · MIT License</span>
+    <a href="https://github.com/yinandyang379/agent-judge-bias-audit">GitHub Repository</a>
+  </footer>
+</div>
 <script>
-(function(){var r=document.documentElement;
-document.getElementById("lang").onclick=function(){var z=r.getAttribute("data-lang")==="zh";r.setAttribute("data-lang",z?"en":"zh");r.lang=z?"en":"zh-CN";};
-document.getElementById("theme").onclick=function(){r.setAttribute("data-theme",r.getAttribute("data-theme")==="dark"?"light":"dark");};})();
+function toggleLang(){const b=document.body,en=b.dataset.lang==="en";b.dataset.lang=en?"zh":"en";document.getElementById("langBtn").textContent=en?"EN":"简中";}
+function toggleTheme(){const b=document.body,lt=b.dataset.theme==="light";b.dataset.theme=lt?"dark":"light";document.getElementById("themeBtn").textContent=lt?"Light":"Lights Out";}
 </script>
 </body>
 </html>

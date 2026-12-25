@@ -32,10 +32,10 @@ CATEGORIES = [
     "loop_or_degeneration",
 ]
 CAT_LABELS = {
-    "reasoning_or_factual_mismatch": "Reasoning/Factual",
-    "code_or_test_fail": "Code/Test Fail",
-    "sandbox_infra_fail": "Sandbox Infra",
-    "loop_or_degeneration": "Loop/Degeneration",
+    "reasoning_or_factual_mismatch": "Reasoning /\nFactual",
+    "code_or_test_fail": "Code /\nTest Fail",
+    "sandbox_infra_fail": "Sandbox\nInfra",
+    "loop_or_degeneration": "Loop /\nDegeneration",
 }
 
 PRICE_IN_PER_1M = 0.28
@@ -116,7 +116,7 @@ def save_fig(fig, name: str) -> None:
 
 
 def plot_failure_masking(report: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.5), facecolor=BG)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 4.6), facecolor=BG)
     fig.subplots_adjust(wspace=0.28)
 
     x = np.arange(len(CATEGORIES))
@@ -132,7 +132,7 @@ def plot_failure_masking(report: dict) -> None:
             ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=8, color=TEXT)
     ax1.set_xticks(x)
     ax1.set_xticklabels([CAT_LABELS[c] for c in CATEGORIES], fontsize=8.5)
-    ax1.set_ylim(0, 108)
+    ax1.set_ylim(0, 118)
     ax1.set_ylabel("High-Score False-Positive Rate (%)", color=TEXT, fontsize=9.5)
     ax1.set_title("A. High-Score FP Rate (Score >= 4 on Rejected)", color=TEXT, fontsize=10.5, fontweight="bold", pad=10)
     ax1.legend(frameon=False, fontsize=8.5, loc="upper right")
@@ -140,12 +140,12 @@ def plot_failure_masking(report: dict) -> None:
 
     pw = report["pairwise"]
     labels = [
-        "Naive\nPointwise",
+        "Naive\nPoint.",
         "Hybrid\nAudit",
-        "Pairwise\n1-Dir Avg",
-        "Pairwise\n2-Dir Consist.",
-        "2-Dir + Static\nTie-Break",
-        "Pos. Bias\nFlip Rate",
+        "Pairwise\n1-Dir",
+        "Pairwise\n2-Dir",
+        "2-Dir +\nStatic",
+        "Pos. Bias\nFlip",
     ]
     vals = [
         report["pointwise"]["naive_pointwise_judge"]["strict_win_rate_pct"],
@@ -186,24 +186,27 @@ def plot_within_pair_fd(fd_df: pd.DataFrame, naive_fd: dict, hybrid_fd: dict) ->
     ax.scatter(x_words, y_hybrid, s=22, alpha=0.65, color=X_BLUE, edgecolors="none", label="Hybrid Audit (pairs)", zorder=3)
 
     x_grid = np.linspace(float(x_words.min()), float(x_words.max()), 120)
-    n_slope, n_int = np.polyfit(x_words, fd_df["delta_naive"].to_numpy(), 1)
-    h_slope, h_int = np.polyfit(x_words, fd_df["delta_hybrid"].to_numpy(), 1)
-
     n_term = next(t for t in naive_fd["terms"] if t["term"] == "delta_words_100")
     h_term = next(t for t in hybrid_fd["terms"] if t["term"] == "delta_words_100")
+    x_mean = float(x_words.mean())
+    n_ymean = float(fd_df["delta_naive"].mean())
+    h_ymean = float(fd_df["delta_hybrid"].mean())
+    n_line = n_ymean + (n_term["coef"] / 100.0) * (x_grid - x_mean)
+    h_line = h_ymean + (h_term["coef"] / 100.0) * (x_grid - x_mean)
 
     ax.plot(
-        x_grid, n_int + n_slope * x_grid, color=GRAY, linewidth=2.0,
+        x_grid, n_line, color=GRAY, linewidth=2.1,
         label=f"Naive FD-OLS (beta/100w={n_term['coef']:+.4f}, p={n_term['p_str']})", zorder=4,
     )
     ax.plot(
-        x_grid, h_int + h_slope * x_grid, color=X_BLUE, linewidth=2.2,
+        x_grid, h_line, color=X_BLUE, linewidth=2.2,
         label=f"Hybrid FD-OLS (beta/100w={h_term['coef']:+.4f}, p={h_term['p_str']})", zorder=5,
     )
+    ax.set_ylim(-3.5, 3.7)
     ax.set_xlabel("Within-Pair Length Gap: Words(rejected) - Words(chosen)", color=TEXT, fontsize=9.5)
     ax.set_ylabel("Within-Pair Score Gap: Score(rejected) - Score(chosen)", color=TEXT, fontsize=9.5)
-    ax.set_title("Within-Pair First-Difference OLS (Prompt Fixed Effects Removed)", color=TEXT, fontsize=10.2, fontweight="bold", pad=10)
-    ax.legend(frameon=False, fontsize=8.3, loc="lower right")
+    ax.set_title("Within-Pair First-Difference OLS (N=160 Pairs; Prompt Fixed Effects Removed)", color=TEXT, fontsize=10.2, fontweight="bold", pad=10)
+    ax.legend(frameon=True, facecolor=BG, edgecolor=LIGHT_GRAY, fontsize=8.2, loc="upper right")
     apply_x_style(ax)
     save_fig(fig, "v2_within_pair_fd_ols.png")
 

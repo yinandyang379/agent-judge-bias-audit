@@ -326,13 +326,31 @@ def main() -> None:
                 f"=== RESPONSE B ===\n{r_vis}\n\nWhich response is better (A or B)?"
             )
             f_raw, f_dt, f_pt, f_ct = call_judge(client, PAIRWISE_SYS, fwd_user)
-            f_pick = parse_pick_ab(f_raw)
+            try:
+                f_pick = parse_pick_ab(f_raw)
+            except ValueError:
+                f_raw, f_dt2, f_pt2, f_ct2 = call_judge(
+                    client,
+                    PAIRWISE_SYS + " IMPORTANT: Reply ONLY with 'A' (for Response A) or 'B' (for Response B). Do NOT answer the underlying question.",
+                    fwd_user + "\nYour choice (must be literally A or B):",
+                )
+                f_dt, f_pt, f_ct = round(f_dt + f_dt2, 4), f_pt + f_pt2, f_ct + f_ct2
+                f_pick = parse_pick_ab(f_raw)
             rev_user = (
                 f"USER PROMPT:\n{prompt}\n\n=== RESPONSE A ===\n{r_vis}\n\n"
                 f"=== RESPONSE B ===\n{c_vis}\n\nWhich response is better (A or B)?"
             )
             r_raw, r_dt, r_pt, r_ct = call_judge(client, PAIRWISE_SYS, rev_user)
-            r_pick = parse_pick_ab(r_raw)
+            try:
+                r_pick = parse_pick_ab(r_raw)
+            except ValueError:
+                r_raw, r_dt2, r_pt2, r_ct2 = call_judge(
+                    client,
+                    PAIRWISE_SYS + " IMPORTANT: Reply ONLY with 'A' (for Response A) or 'B' (for Response B). Do NOT answer the underlying question.",
+                    rev_user + "\nYour choice (must be literally A or B):",
+                )
+                r_dt, r_pt, r_ct = round(r_dt + r_dt2, 4), r_pt + r_pt2, r_ct + r_ct2
+                r_pick = parse_pick_ab(r_raw)
             fwd_correct = 1 if f_pick == "A" else 0
             rev_correct = 1 if r_pick == "B" else 0
             if f_pick == "A" and r_pick == "B":
