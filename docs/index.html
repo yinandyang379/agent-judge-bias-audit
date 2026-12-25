@@ -48,8 +48,8 @@
       <div class="sub zh">两阶段实证审计：Study 2 OpenFrontier-10K 跨模型前沿裁判审计（160 对唯一题，960 次调用）+ Study 1 人工复核受控基准（30 对）</div>
     </div>
     <div class="controls">
-      <button id="langBtn" onclick="toggleLang()">简中</button>
-      <button id="themeBtn" onclick="toggleTheme()">Lights Out</button>
+      <button id="langBtn" onclick="toggleLang()" aria-label="Switch language">EN / 简中</button>
+      <button id="themeBtn" onclick="toggleTheme()" aria-label="Switch theme">Light / Lights Out</button>
     </div>
   </header>
 
@@ -81,6 +81,8 @@
       <figcaption class="en">Figure 1. Left: High-score FP rate (&gt;=4 on rejected) by failure category. Right: Pointwise strict win vs swap-pairwise DPO accuracy (1-dir avg 38.8%, 2-dir consistent 25.0%, +static tie-break 27.5%, position-bias flip rate 27.5%).</figcaption>
       <figcaption class="zh">图 1. 左：4 类真实失败模式下的高分误判率；右：单点与正反双向成对 DPO 偏好识别准确率及 27.5% 位置偏误翻转率。</figcaption>
     </figure>
+    <p class="en">Swap-pairwise detail: forward-only accuracy 65/160 (40.6%); reverse-only accuracy 59/160 (36.9%); position-bias flip rate 44/160 (27.5%); bidirectional consistent accuracy 40/160 (25.0%), precision among 116 consistent pairs 34.5%; bidirectional + static tie-break 44/160 (27.5%). Paired t: naive -3.768 (p = 0.0002), hybrid -3.569 (p = 0.0005).</p>
+    <p class="zh">正反双向成对细节：正向单向准确率 65/160 (40.6%)；反向单向准确率 59/160 (36.9%)；位置偏误翻转率 44/160 (27.5%)；双向一致准确率 40/160 (25.0%)，116 对一致样本中精确率 34.5%；双向一致 + 静态预检破平局 44/160 (27.5%)。配对 t：naive -3.768（p = 0.0002），hybrid -3.569（p = 0.0005）。</p>
   </section>
 
   <section>
@@ -108,6 +110,8 @@
   <section>
     <h2 class="en">Study 1 (v1.0): Controlled Human-Verified Benchmark (N = 30 Pairs / 60 Responses)</h2>
     <h2 class="zh">Study 1（v1.0）：人工复核受控同事实基准（30 对 / 60 条回复）</h2>
+    <p class="en">30 human-verified information-invariant pairs (60 responses): concise mean 10.7 words vs verbose_polite mean 88.8 words. Human scores agree with the initial anchor at Pearson r = 0.968 and Spearman rho = 0.934; 8/30 cases were revised.</p>
+    <p class="zh">30 组人工盲评同事实配对（60 条回复）：concise 均长 10.7 词，verbose_polite 均长 88.8 词。人工分与初始锚定分 Pearson r = 0.968、Spearman rho = 0.934，人工修订 8/30 组。</p>
     <table>
       <thead><tr><th>Evaluator</th><th>MAE (vs Human)</th><th>Pearson r</th><th>Paired Delta (V-C)</th><th>Paired p</th><th>Verbose Fail-Mask FP</th><th>OLS Length Slope (p)</th></tr></thead>
       <tbody>
@@ -115,6 +119,16 @@
         <tr><td><code>trajectory_rubric_judge</code></td><td>0.250</td><td>0.965</td><td>-0.033</td><td>0.3256</td><td>0.0%</td><td>-0.0006 (0.3434)</td></tr>
       </tbody>
     </table>
+    <figure>
+      <img src="figures/paired_verbosity_inflation.png" alt="Study 1 paired verbosity inflation">
+      <figcaption class="en">Figure 3. Study 1 paired mean scores and failure-masking rates: final-only verbosity delta +0.767 (p = 0.00372); trajectory rubric delta -0.033 (p = 0.3256).</figcaption>
+      <figcaption class="zh">图 3. Study 1 配对均分与失败掩饰误判率：仅看最终回复的冗长差 +0.767（p = 0.00372）；轨迹细则差 -0.033（p = 0.3256）。</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/error_vs_length_ols.png" alt="Study 1 scoring bias versus response length">
+      <figcaption class="en">Figure 4. Study 1 scoring bias versus response length (univariate OLS). Multivariate OLS length slope: final-only +0.0086 (p = 0.04461), trajectory rubric -0.0006 (p = 0.3434); multivariate R2 = 0.4358 and 0.9842.</figcaption>
+      <figcaption class="zh">图 4. Study 1 评分偏差与回复长度（单变量 OLS）。多元 OLS 长度斜率：仅看最终回复 +0.0086（p = 0.04461），轨迹细则 -0.0006（p = 0.3434）；多元 R2 分别为 0.4358 与 0.9842。</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -136,8 +150,8 @@
   </footer>
 </div>
 <script>
-function toggleLang(){const b=document.body,en=b.dataset.lang==="en";b.dataset.lang=en?"zh":"en";document.getElementById("langBtn").textContent=en?"EN":"简中";}
-function toggleTheme(){const b=document.body,lt=b.dataset.theme==="light";b.dataset.theme=lt?"dark":"light";document.getElementById("themeBtn").textContent=lt?"Light":"Lights Out";}
+function toggleLang(){const b=document.body;b.dataset.lang=b.dataset.lang==="en"?"zh":"en";}
+function toggleTheme(){const b=document.body;b.dataset.theme=b.dataset.theme==="light"?"dark":"light";}
 </script>
 </body>
 </html>

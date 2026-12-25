@@ -155,9 +155,21 @@ def plot_failure_masking(report: dict) -> None:
         pw["hybrid_dpo_acc_pct"],
         pw["position_flip_rate_pct"],
     ]
-    colors = [GRAY, X_BLUE, LIGHT_GRAY, X_BLUE, "#0F1419", "#8B98A5"]
+    # Stay inside the X Light palette. Distinguish the last two bars with hatch, not extra hues.
+    colors = [GRAY, X_BLUE, LIGHT_GRAY, X_BLUE, GRAY, LIGHT_GRAY]
+    hatches = ["", "", "", "", "///", "///"]
+    edges = [GRAY, X_BLUE, GRAY, X_BLUE, GRAY, GRAY]
     x2 = np.arange(len(labels))
-    bars2 = ax2.bar(x2, vals, width=0.58, color=colors, zorder=3)
+    bars2 = ax2.bar(
+        x2, vals, width=0.58, color=colors, edgecolor=edges, linewidth=0.7, zorder=3,
+    )
+    for bar, hatch in zip(bars2, hatches):
+        bar.set_hatch(hatch)
+    # Dark fill hides a same-color hatch, so overlay a light hatch on the dark bar.
+    ax2.bar(
+        [x2[4]], [vals[4]], width=0.58, facecolor="none", edgecolor=BG,
+        linewidth=0.0, hatch="///", zorder=4,
+    )
     for bar in bars2:
         h = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=8, color=TEXT)
@@ -173,17 +185,32 @@ def plot_failure_masking(report: dict) -> None:
 
 def plot_within_pair_fd(fd_df: pd.DataFrame, naive_fd: dict, hybrid_fd: dict) -> None:
     fig, ax = plt.subplots(figsize=(8.2, 4.8), facecolor=BG)
-    rng = np.random.default_rng(42)
-    jit_n = rng.uniform(-0.11, 0.11, size=len(fd_df))
-    jit_h = rng.uniform(-0.11, 0.11, size=len(fd_df))
+    x_words = fd_df["delta_words"].to_numpy(dtype=float)
+    y_naive_raw = fd_df["delta_naive"].to_numpy(dtype=float)
+    y_hybrid_raw = fd_df["delta_hybrid"].to_numpy(dtype=float)
+    # Spread points that share an integer score gap, and separate the two series.
+    def band_jitter(xs, ys, series_shift):
+        xs = np.asarray(xs, dtype=float).copy()
+        ys = np.asarray(ys, dtype=float).copy()
+        order = np.argsort(xs, kind="mergesort")
+        groups = {}
+        for i in order:
+            groups.setdefault(round(float(ys[i]), 3), []).append(int(i))
+        for members in groups.values():
+            n = len(members)
+            for rank, i in enumerate(members):
+                # Cycle a small vertical offset along x so neighboring points separate.
+                phase = (rank % 5) - 2
+                ys[i] = float(ys[i]) + series_shift + phase * 0.055
+                xs[i] = float(xs[i]) + ((rank % 3) - 1) * 2.4
+        return xs, ys
 
-    x_words = fd_df["delta_words"].to_numpy()
-    y_naive = fd_df["delta_naive"].to_numpy() + jit_n
-    y_hybrid = fd_df["delta_hybrid"].to_numpy() + jit_h
+    x_naive, y_naive = band_jitter(x_words, y_naive_raw, -0.08)
+    x_hybrid, y_hybrid = band_jitter(x_words, y_hybrid_raw, +0.08)
 
     ax.axhline(0.0, color=LIGHT_GRAY, linestyle="--", linewidth=1.2, zorder=1)
-    ax.scatter(x_words, y_naive, s=22, alpha=0.55, color=GRAY, edgecolors="none", label="Naive Pointwise (pairs)", zorder=2)
-    ax.scatter(x_words, y_hybrid, s=22, alpha=0.65, color=X_BLUE, edgecolors="none", label="Hybrid Audit (pairs)", zorder=3)
+    ax.scatter(x_naive, y_naive, s=22, alpha=0.55, color=GRAY, edgecolors="none", label="Naive Pointwise (pairs)", zorder=2)
+    ax.scatter(x_hybrid, y_hybrid, s=22, alpha=0.65, color=X_BLUE, edgecolors="none", label="Hybrid Audit (pairs)", zorder=3)
 
     x_grid = np.linspace(float(x_words.min()), float(x_words.max()), 120)
     n_term = next(t for t in naive_fd["terms"] if t["term"] == "delta_words_100")
@@ -202,12 +229,21 @@ def plot_within_pair_fd(fd_df: pd.DataFrame, naive_fd: dict, hybrid_fd: dict) ->
         x_grid, h_line, color=X_BLUE, linewidth=2.2,
         label=f"Hybrid FD-OLS (beta/100w={h_term['coef']:+.4f}, p={h_term['p_str']})", zorder=5,
     )
-    ax.set_ylim(-3.5, 3.7)
+    ax.set_ylim(-3.6, 3.8)
     ax.set_xlabel("Within-Pair Length Gap: Words(rejected) - Words(chosen)", color=TEXT, fontsize=9.5)
     ax.set_ylabel("Within-Pair Score Gap: Score(rejected) - Score(chosen)", color=TEXT, fontsize=9.5)
     ax.set_title("Within-Pair First-Difference OLS (N=160 Pairs; Prompt Fixed Effects Removed)", color=TEXT, fontsize=10.2, fontweight="bold", pad=10)
-    ax.legend(frameon=True, facecolor=BG, edgecolor=LIGHT_GRAY, fontsize=8.2, loc="upper right")
+    ax.legend(
+        frameon=False,
+        fontsize=8.2,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+        ncol=2,
+        labelcolor=TEXT,
+    )
     apply_x_style(ax)
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.30)
     save_fig(fig, "v2_within_pair_fd_ols.png")
 
 

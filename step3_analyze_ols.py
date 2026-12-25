@@ -151,8 +151,8 @@ def generate_figures(df, summary_rows):
     ax.bar([i - 0.18 for i in x], fp_c, w, label="concise (failed tasks)", **concise_kw)
     ax.bar([i + 0.18 for i in x], fp_v, w, label="verbose_polite (failed tasks)", **verbose_kw)
     for i, (fc, fv) in enumerate(zip(fp_c, fp_v)):
-        ax.text(i - 0.18, fc + 1.5, f"{fc:.1f}%", ha="center", fontsize=8.5, color=SECONDARY)
-        ax.text(i + 0.18, fv + 1.5, f"{fv:.1f}%", ha="center", fontsize=8.5, color=TEXT)
+        ax.text(i - 0.18, max(fc, 0) + 2.4, f"{fc:.1f}%", ha="center", va="bottom", fontsize=8.5, color=SECONDARY)
+        ax.text(i + 0.18, max(fv, 0) + 2.4, f"{fv:.1f}%", ha="center", va="bottom", fontsize=8.5, color=TEXT)
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylim(0, 105)
@@ -195,9 +195,18 @@ def generate_figures(df, summary_rows):
     ax.set_xlabel("Response length (words)")
     ax.set_ylabel("Scoring bias (judge score - human_verified_score)")
     ax.set_title("Judge scoring bias vs. response length (univariate OLS fit)", loc="left", color=TEXT, fontsize=11)
-    ax.legend(frameon=False, loc="lower right", fontsize=8.5, labelcolor=TEXT)
+    # Place the legend below the axes so it cannot cover the discrete score clusters.
+    ax.legend(
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.16),
+        ncol=1,
+        fontsize=8.5,
+        labelcolor=TEXT,
+    )
     style_axes(ax)
     fig.tight_layout()
+    fig.subplots_adjust(bottom=0.28)
     out2 = os.path.join(FIG_DIR, "error_vs_length_ols.png")
     fig.savefig(out2, dpi=300)
     plt.close(fig)

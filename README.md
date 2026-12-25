@@ -109,7 +109,7 @@ To establish the micro-level causal mechanism of verbosity inflation without con
 | Evaluator | MAE (vs human) | Pearson r | Paired Verbosity Delta (Verbose - Concise) | Paired t (p) | Verbose Fail-Masking FP (%) | OLS `length_units` Slope (p) | OLS R2 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `difflib_sim` | 1.439 | 0.231 | -2.101 | -14.779 (4.919e-15) | 0.0% | n/a | n/a |
-| `final_only_judge` | 0.883 | 0.627 | +0.767 | +3.155 (0.00372) | 13.3% | +0.0086 (0.04461) | 0.4404 |
+| `final_only_judge` | 0.883 | 0.627 | +0.767 | +3.155 (0.00372) | 13.3% | +0.0086 (0.04461) | 0.4358 |
 | `trajectory_rubric_judge` | 0.250 | 0.965 | -0.033 | -1.000 (0.3256) | 0.0% | -0.0006 (0.3434) | 0.9842 |
 
 Together, Study 1 and Study 2 show a coherent empirical conclusion: when a judge receives **grounded execution evidence** (`tool_log` in Study 1), verbosity bias disappears (`p = 0.3434`) and failure masking drops to **0.0%**; when a judge only sees **surface text** (Study 2), even a cross-family judge with zero-leakage static AST/loop checks still suffers 45.0% high-score FP and 27.5% pairwise position flips on frontier tasks.
