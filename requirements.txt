@@ -1,5 +1,8 @@
 openai
 pandas
+numpy
 statsmodels
 matplotlib
 scipy
+datasets
+pyarrow
